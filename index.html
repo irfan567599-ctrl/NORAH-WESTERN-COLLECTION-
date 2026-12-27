@@ -1,0 +1,1274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="author" content="Muhammed Irfan (irfan567599@gmail.com)" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https:; connect-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<title>NORAH — WESTERN COLLECTION</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+:root {
+  --bg: #ffffff;
+  --cream: #faf8f5;
+  --text: #181615;
+  --muted: #6b655e;
+  --gold: #a68246;
+  --gold-light: #d6c3a3;
+  --gold-metal: linear-gradient(180deg, #f3e5ab 0%, #c8a256 48%, #8f6b29 88%, #dfbe78 100%);
+  --border: #ebe6de;
+  --danger: #dc2626;
+  --whatsapp: #25D366;
+  --whatsapp-dark: #1ebe5b;
+}
+html { scroll-behavior: smooth; }
+body {
+  background-color: var(--bg);
+  color: var(--text);
+  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-weight: 400;
+  -webkit-font-smoothing: antialiased;
+  line-height: 1.65;
+  overflow-x: hidden;
+}
+button, input, select, textarea { font: inherit; color: inherit; }
+img { display: block; max-width: 100%; }
+.font-serif { font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 500; }
+.hidden { display: none !important; }
+.container { max-width: 1280px; margin: 0 auto; padding: 0 20px; }
+@media (min-width: 768px) { .container { padding: 0 40px; } }
+
+/* ---------- Header ---------- */
+header {
+  position: sticky; top: 0; z-index: 40;
+  background: rgba(255, 255, 255, 0.96);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border);
+  padding: 18px 20px;
+  text-align: center;
+}
+.brand-trigger { display: inline-flex; flex-direction: column; align-items: center; cursor: pointer; user-select: none; }
+.logo-img { height: 42px; width: auto; object-fit: contain; margin-bottom: 6px; }
+.brand-main {
+  font-size: 28px; letter-spacing: 0.34em; text-transform: uppercase;
+  color: var(--text); line-height: 1.1; padding-left: 0.34em;
+  font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 600;
+}
+@media (min-width: 768px) { .brand-main { font-size: 34px; } }
+.brand-sub {
+  font-size: 9px; font-weight: 500; letter-spacing: 0.38em;
+  text-transform: uppercase; color: var(--gold); margin-top: 6px; padding-left: 0.38em;
+}
+
+/* ---------- Hero ---------- */
+.hero-section {
+  background: linear-gradient(180deg, var(--cream) 0%, var(--bg) 100%);
+  padding: 40px 0 48px;
+  text-align: center;
+  border-bottom: 1px solid var(--border);
+}
+.eyebrow-gold { font-size: 10px; font-weight: 600; letter-spacing: 0.3em; text-transform: uppercase; color: var(--gold); }
+.hero-title {
+  font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 500;
+  font-size: 34px; line-height: 1.16; color: var(--text);
+  max-width: 680px; margin: 14px auto 14px;
+}
+@media (min-width: 768px) { .hero-title { font-size: 50px; } }
+.hero-desc { font-size: 14px; color: var(--muted); max-width: 560px; margin: 0 auto 30px; line-height: 1.75; }
+
+/* ---------- 1-Rail 3-Dress Showroom ---------- */
+.rail-stage-frame {
+  width: 100%; max-width: 1060px; margin: 0 auto;
+  border: 1px solid var(--gold-light); border-radius: 20px;
+  background: radial-gradient(circle at 50% 22%, #ffffff 0%, #faf8f5 62%, #f1eadf 100%);
+  position: relative; overflow: hidden;
+  padding: 36px 12px 38px;
+  box-shadow: 0 16px 40px rgba(24, 22, 21, 0.05);
+  user-select: none;
+}
+@media (min-width: 768px) { .rail-stage-frame { padding: 50px 36px 50px; } }
+.rail-assembly { position: relative; width: 100%; max-width: 900px; margin: 0 auto; display: flex; flex-direction: column; align-items: center; }
+.rail-bar {
+  width: 96%; height: 13px; background: var(--gold-metal); border-radius: 20px;
+  box-shadow: 0 10px 22px rgba(24, 22, 21, 0.16), inset 0 2px 3px rgba(255, 255, 255, 0.85);
+  position: relative; z-index: 5; transition: opacity 0.35s ease;
+}
+.rail-stand {
+  position: absolute; top: 6px; width: 10px; height: 90%;
+  background: var(--gold-metal); border-radius: 6px; z-index: 2;
+  box-shadow: 4px 10px 18px rgba(0, 0, 0, 0.08); transition: opacity 0.35s ease;
+}
+.rail-stand.left { left: 3%; }
+.rail-stand.right { right: 3%; }
+.rail-stand::after {
+  content: ""; position: absolute; bottom: -4px; left: 50%; transform: translateX(-50%);
+  width: 38px; height: 7px; background: #8f6b29; border-radius: 4px;
+}
+.rail-dresses-grid {
+  display: grid; grid-template-columns: repeat(3, 1fr);
+  gap: clamp(6px, 2.5vw, 32px); width: 88%; margin-top: -3px; z-index: 10; align-items: start;
+}
+.rail-dress-slot {
+  display: flex; flex-direction: column; align-items: center; cursor: pointer; position: relative;
+  transform-origin: top center; animation: gentleFabricSway 4.8s ease-in-out infinite;
+  transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.35s ease;
+}
+.rail-dress-slot:nth-child(2) { animation-delay: 1.4s; }
+.rail-dress-slot:nth-child(3) { animation-delay: 2.7s; }
+.rail-dress-slot:focus-visible { outline: 2px solid var(--gold); outline-offset: 6px; border-radius: 8px; }
+@keyframes gentleFabricSway {
+  0%, 100% { transform: rotate(0deg); }
+  50% { transform: rotate(0.75deg); }
+}
+.rail-dress-slot:hover { transform: scale(1.04) translateY(3px); z-index: 15; }
+.hanger-hook {
+  width: 22px; height: 24px; border: 3px solid #a68246; border-bottom: none;
+  border-radius: 14px 14px 0 0; margin-bottom: -7px; z-index: 4; box-shadow: 0 2px 4px rgba(0,0,0,0.12);
+}
+.hanger-shoulders {
+  width: 54%; max-width: 105px; height: 15px;
+  border-top: 3.5px solid #8f6b29; border-radius: 50% 50% 0 0;
+  margin-bottom: -11px; z-index: 3;
+}
+.rail-dress-media { width: 100%; aspect-ratio: 3 / 4.2; display: flex; align-items: flex-start; justify-content: center; position: relative; }
+.rail-dress-media img {
+  width: 100%; height: 100%; object-fit: contain;
+  filter: drop-shadow(0 16px 18px rgba(24, 22, 21, 0.22));
+}
+.rail-dress-tag {
+  margin-top: 10px; background: rgba(255, 255, 255, 0.94); border: 1px solid var(--border);
+  padding: 4px 10px; border-radius: 999px; font-size: 9px; font-weight: 600;
+  letter-spacing: 0.16em; text-transform: uppercase; color: var(--text);
+  box-shadow: 0 4px 10px rgba(0,0,0,0.04); white-space: nowrap; max-width: 100%;
+  overflow: hidden; text-overflow: ellipsis;
+}
+@media (min-width: 768px) { .rail-dress-tag { font-size: 10px; padding: 5px 14px; } }
+body.rail-focus-open .rail-bar,
+body.rail-focus-open .rail-stand,
+body.rail-focus-open .rail-dress-slot { opacity: 0 !important; pointer-events: none !important; }
+
+/* ---------- Focus / Jump-out overlay ---------- */
+.dress-focus-modal {
+  position: fixed; inset: 0; z-index: 120;
+  background: radial-gradient(circle at 50% 35%, #ffffff 0%, #faf8f5 100%);
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  padding: 20px; opacity: 0; pointer-events: none; transition: opacity 0.32s ease;
+}
+.dress-focus-modal.active { opacity: 1; pointer-events: auto; }
+.focus-close-btn {
+  position: absolute; top: 18px; right: 18px; width: 44px; height: 44px; border-radius: 50%;
+  border: 1px solid var(--border); background: #ffffff; color: var(--text); font-size: 24px; line-height: 1;
+  cursor: pointer; display: flex; align-items: center; justify-content: center;
+  box-shadow: 0 6px 18px rgba(24, 22, 21, 0.08); transition: transform 0.2s ease;
+}
+.focus-close-btn:hover { transform: scale(1.08); }
+.focus-dress-stage {
+  width: 100%; max-width: 380px; height: 48vh; max-height: 430px;
+  display: flex; align-items: center; justify-content: center;
+  transform: scale(0.55) translateY(40px); transition: transform 0.48s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.dress-focus-modal.active .focus-dress-stage { transform: scale(1) translateY(0); }
+.focus-dress-stage img { width: 100%; height: 100%; object-fit: contain; filter: drop-shadow(0 24px 28px rgba(24, 22, 21, 0.24)); }
+.focus-info-box {
+  text-align: center; margin-top: 14px; width: 100%; max-width: 400px;
+  opacity: 0; transform: translateY(18px); transition: all 0.42s ease 0.14s;
+}
+.dress-focus-modal.active .focus-info-box { opacity: 1; transform: translateY(0); }
+.focus-cat { font-size: 10px; font-weight: 600; letter-spacing: 0.3em; text-transform: uppercase; color: var(--gold); }
+.focus-name { font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 500; font-size: 30px; line-height: 1.2; margin: 6px 0 4px; }
+.focus-price { font-size: 18px; font-weight: 600; color: var(--text); margin-bottom: 14px; }
+.focus-size-label { font-size: 10px; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; color: var(--muted); margin-bottom: 8px; }
+.size-row { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-bottom: 18px; }
+.size-pill {
+  min-width: 46px; padding: 8px 14px; border-radius: 999px; border: 1px solid var(--border);
+  background: #ffffff; font-size: 13px; font-weight: 600; cursor: pointer; transition: all 0.2s ease;
+}
+.size-pill:hover { border-color: var(--gold); }
+.size-pill.active { background: var(--text); color: #ffffff; border-color: var(--text); }
+.size-pill:disabled { opacity: 0.4; cursor: not-allowed; }
+.size-static { font-size: 13px; color: var(--muted); }
+.btn-whatsapp {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  width: 100%; max-width: 360px; padding: 15px 20px; border: none; border-radius: 999px;
+  background: var(--whatsapp); color: #ffffff; font-size: 14px; font-weight: 700;
+  letter-spacing: 0.04em; cursor: pointer; box-shadow: 0 10px 22px rgba(37, 211, 102, 0.28);
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+.btn-whatsapp:hover { background: var(--whatsapp-dark); transform: translateY(-1px); }
+.btn-whatsapp:disabled { background: #b5bcb7; box-shadow: none; cursor: not-allowed; transform: none; }
+
+/* ---------- Sections ---------- */
+section { padding: 64px 0; }
+.section-head { text-align: center; margin-bottom: 36px; }
+.section-title { font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 500; font-size: 38px; line-height: 1.15; margin: 10px 0; }
+@media (min-width: 768px) { .section-title { font-size: 46px; } }
+.section-desc { color: var(--muted); font-size: 14px; max-width: 520px; margin: 0 auto; }
+
+/* Visual category cards */
+#visual-category-cards { background: var(--cream); border-bottom: 1px solid var(--border); }
+.cat-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+@media (min-width: 768px) { .cat-grid { grid-template-columns: repeat(4, 1fr); gap: 22px; } }
+.cat-card {
+  background: #ffffff; border: 1px solid var(--border); border-radius: 16px; padding: 14px 12px 18px;
+  cursor: pointer; text-align: center; transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+  display: flex; flex-direction: column; align-items: center; gap: 6px;
+}
+.cat-card:hover { transform: translateY(-3px); box-shadow: 0 12px 26px rgba(24, 22, 21, 0.07); border-color: var(--gold-light); }
+.cat-card-img { width: 100%; aspect-ratio: 3 / 4; display: flex; align-items: center; justify-content: center; }
+.cat-card-img img { width: 100%; height: 100%; object-fit: contain; }
+.cat-card-name { font-size: 13px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; }
+.cat-card-count { font-size: 11px; color: var(--muted); }
+
+/* Collection */
+.filter-row { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-bottom: 34px; }
+.filter-pill {
+  padding: 9px 18px; border-radius: 999px; border: 1px solid var(--border); background: #ffffff;
+  font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; cursor: pointer; transition: all 0.2s ease;
+}
+.filter-pill:hover { border-color: var(--gold); }
+.filter-pill.active { background: var(--text); color: #ffffff; border-color: var(--text); }
+.product-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+@media (min-width: 900px) { .product-grid { grid-template-columns: repeat(3, 1fr); gap: 26px; } }
+@media (min-width: 1100px) { .product-grid { grid-template-columns: repeat(4, 1fr); } }
+.product-card {
+  background: #ffffff; border: 1px solid var(--border); border-radius: 18px; overflow: hidden;
+  display: flex; flex-direction: column; position: relative;
+}
+.product-media { position: relative; background: var(--cream); aspect-ratio: 3 / 4; display: flex; align-items: center; justify-content: center; padding: 12px; }
+.product-media img { width: 100%; height: 100%; object-fit: contain; filter: drop-shadow(0 12px 14px rgba(24,22,21,0.16)); }
+.sold-badge {
+  position: absolute; top: 12px; left: 12px; background: var(--text); color: #ffffff;
+  font-size: 9px; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; padding: 5px 10px; border-radius: 999px;
+}
+.product-body { padding: 16px 16px 18px; display: flex; flex-direction: column; gap: 6px; flex: 1; }
+.product-cat { font-size: 10px; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold); }
+.product-name { font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 500; font-size: 20px; line-height: 1.25; }
+.product-price { font-size: 15px; font-weight: 600; }
+.product-sizes { display: flex; flex-wrap: wrap; gap: 6px; margin: 6px 0 8px; }
+.product-sizes .size-pill { min-width: 38px; padding: 6px 10px; font-size: 12px; }
+.product-body .btn-whatsapp { max-width: none; padding: 12px 14px; font-size: 13px; margin-top: auto; }
+.empty { text-align: center; color: var(--muted); padding: 40px 0; grid-column: 1 / -1; }
+
+/* Location */
+#location { background: var(--cream); border-top: 1px solid var(--border); }
+.loc-grid { display: grid; grid-template-columns: 1fr; gap: 16px; max-width: 820px; margin: 0 auto; }
+@media (min-width: 768px) { .loc-grid { grid-template-columns: repeat(3, 1fr); } }
+.loc-card { background: #ffffff; border: 1px solid var(--border); border-radius: 16px; padding: 24px 20px; text-align: center; }
+.loc-label { font-size: 10px; font-weight: 600; letter-spacing: 0.25em; text-transform: uppercase; color: var(--gold); margin-bottom: 8px; }
+.loc-value { font-size: 14px; color: var(--text); line-height: 1.6; }
+.loc-link {
+  display: inline-block; margin-top: 28px; padding: 13px 26px; border-radius: 999px;
+  background: var(--text); color: #ffffff; text-decoration: none; font-size: 12px; font-weight: 600;
+  letter-spacing: 0.12em; text-transform: uppercase;
+}
+.loc-link-wrap { text-align: center; }
+
+/* Footer */
+footer { background: var(--text); color: #e9e2d6; text-align: center; padding: 40px 20px 36px; }
+.footer-brand { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 22px; letter-spacing: 0.3em; text-transform: uppercase; }
+.footer-copy { font-size: 11px; color: #a79e91; margin-top: 10px; letter-spacing: 0.06em; }
+.footer-credit { font-family: 'Cormorant Garamond', Georgia, serif; font-style: italic; font-size: 13px; color: var(--gold-light); margin-top: 8px; letter-spacing: 0.04em; }
+.footer-mail { color: inherit; text-decoration: none; border-bottom: 1px solid rgba(214, 195, 163, 0.4); transition: border-color 0.2s ease; }
+.footer-mail:hover, .footer-mail:focus-visible { border-bottom-color: var(--gold-light); }
+
+/* ---------- Admin panel ---------- */
+.admin-panel {
+  position: fixed; inset: 0; z-index: 150; background: #faf8f5; overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+}
+.admin-top {
+  position: sticky; top: 0; z-index: 2; background: #ffffff; border-bottom: 1px solid var(--border);
+  display: flex; align-items: center; justify-content: space-between; padding: 14px 20px; gap: 12px;
+}
+.admin-title { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 24px; font-weight: 600; }
+.admin-tabs { display: flex; gap: 8px; overflow-x: auto; padding: 14px 20px 0; border-bottom: 1px solid var(--border); background: #ffffff; }
+.admin-tab {
+  flex: 0 0 auto; padding: 10px 14px; background: none; border: none; border-bottom: 2px solid transparent;
+  font-size: 12px; font-weight: 600; cursor: pointer; color: var(--muted); white-space: nowrap;
+}
+.admin-tab.active { color: var(--text); border-bottom-color: var(--gold); }
+.admin-body { max-width: 980px; margin: 0 auto; padding: 24px 20px 60px; }
+.admin-pane { display: none; }
+.admin-pane.active { display: block; }
+.admin-login { max-width: 360px; margin: 60px auto; background: #ffffff; border: 1px solid var(--border); border-radius: 18px; padding: 32px 26px; text-align: center; }
+.admin-login h3 { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 28px; font-weight: 500; margin-bottom: 6px; }
+.admin-login p { font-size: 13px; color: var(--muted); margin-bottom: 18px; }
+.field-label { display: block; font-size: 10px; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; color: var(--muted); margin: 12px 0 6px; }
+.field {
+  width: 100%; padding: 11px 13px; border: 1px solid var(--border); border-radius: 10px; background: #ffffff; font-size: 14px;
+}
+.field:focus { outline: none; border-color: var(--gold); box-shadow: 0 0 0 3px rgba(166,130,70,0.14); }
+textarea.field { min-height: 80px; resize: vertical; }
+.btn-primary {
+  padding: 12px 22px; border: none; border-radius: 999px; background: var(--text); color: #ffffff;
+  font-size: 12px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; cursor: pointer; margin-top: 14px;
+}
+.btn-primary:hover { background: #2b2825; }
+.btn-primary:disabled { opacity: 0.5; cursor: not-allowed; }
+.btn-ghost {
+  padding: 10px 18px; border: 1px solid var(--border); border-radius: 999px; background: #ffffff;
+  font-size: 12px; font-weight: 600; letter-spacing: 0.08em; cursor: pointer; margin-top: 14px; margin-right: 8px;
+}
+.btn-ghost:hover { border-color: var(--gold); }
+.btn-ghost.danger { color: var(--danger); }
+.editor-grid { display: grid; grid-template-columns: 1fr; gap: 16px; }
+@media (min-width: 720px) { .editor-grid { grid-template-columns: repeat(3, 1fr); } }
+.editor-card { background: #ffffff; border: 1px solid var(--border); border-radius: 16px; padding: 18px; }
+.editor-card h4 { font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--gold); margin-bottom: 6px; }
+.editor-preview { aspect-ratio: 3 / 4; background: var(--cream); border-radius: 12px; display: flex; align-items: center; justify-content: center; margin: 10px 0 4px; padding: 10px; }
+.editor-preview img { width: 100%; height: 100%; object-fit: contain; }
+.check { display: flex; align-items: center; gap: 8px; font-size: 13px; margin-top: 12px; }
+.section-box { background: #ffffff; border: 1px solid var(--border); border-radius: 16px; padding: 22px; margin-bottom: 18px; }
+.section-box h4 { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 22px; font-weight: 500; margin-bottom: 4px; }
+.section-box p.note { font-size: 12px; color: var(--muted); margin-bottom: 8px; }
+.two-col { display: grid; grid-template-columns: 1fr; gap: 0 14px; }
+@media (min-width: 620px) { .two-col { grid-template-columns: 1fr 1fr; } }
+.admin-logout { font-size: 12px; font-weight: 600; background: none; border: 1px solid var(--border); border-radius: 999px; padding: 8px 14px; cursor: pointer; }
+.admin-close { width: 40px; height: 40px; border-radius: 50%; border: 1px solid var(--border); background: #ffffff; font-size: 22px; line-height: 1; cursor: pointer; }
+.lock-msg { font-size: 12px; color: var(--danger); min-height: 18px; margin-top: 10px; }
+.msg-ok { font-size: 12px; color: var(--gold); min-height: 18px; margin-top: 10px; }
+
+/* Toast */
+#toast {
+  position: fixed; left: 50%; bottom: 26px; transform: translateX(-50%) translateY(20px);
+  background: var(--text); color: #ffffff; padding: 12px 20px; border-radius: 999px;
+  font-size: 13px; opacity: 0; pointer-events: none; transition: all 0.3s ease; z-index: 200; max-width: 90vw; text-align: center;
+}
+#toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+@media (prefers-reduced-motion: reduce) {
+  .rail-dress-slot { animation: none; }
+  html { scroll-behavior: auto; }
+}
+</style>
+</head>
+<body>
+
+<!-- ================= HEADER ================= -->
+<header>
+  <div class="brand-trigger" onclick="handleSecretTrigger()" role="presentation">
+    <img id="brandLogo" class="logo-img hidden" alt="Logo">
+    <span class="brand-main">NORAH</span>
+    <span class="brand-sub">Western Collection</span>
+  </div>
+</header>
+
+<main>
+
+<!-- ================= HERO + 1-RAIL SHOWROOM ================= -->
+<div class="hero-section">
+  <div class="container">
+    <p class="eyebrow-gold">The Western Edit</p>
+    <h1 class="hero-title font-serif">Effortless Western Styles for Every Woman</h1>
+    <p class="hero-desc">Tap any outfit on the rail to see it up close, check sizes and order on WhatsApp in one tap.</p>
+
+    <div class="rail-stage-frame">
+      <div class="rail-assembly">
+        <div class="rail-bar"></div>
+        <div class="rail-stand left"></div>
+        <div class="rail-stand right"></div>
+        <div class="rail-dresses-grid" id="railGrid"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ================= VISUAL CATEGORY CARDS ================= -->
+<section id="visual-category-cards">
+  <div class="container">
+    <div class="section-head">
+      <p class="eyebrow-gold">Western Apparel</p>
+      <h2 class="section-title font-serif">Shop by Category</h2>
+      <p class="section-desc">From everyday tees to occasion gowns, find the look you need.</p>
+    </div>
+    <div class="cat-grid" id="visualCards"></div>
+  </div>
+</section>
+
+<!-- ================= SHOP THE COLLECTION ================= -->
+<section id="collection">
+  <div class="container">
+    <div class="section-head">
+      <p class="eyebrow-gold">Curated Catalog</p>
+      <h2 class="section-title font-serif">Shop The Collection</h2>
+    </div>
+    <div class="filter-row" id="filterPills"></div>
+    <div class="product-grid" id="productGrid"></div>
+  </div>
+</section>
+
+<!-- ================= LOCATION ================= -->
+<section id="location">
+  <div class="container">
+    <div class="section-head">
+      <p class="eyebrow-gold">Flagship Store</p>
+      <h2 class="section-title font-serif">Visit Our Boutique</h2>
+    </div>
+    <div class="loc-grid">
+      <div class="loc-card">
+        <div class="loc-label">Address</div>
+        <div class="loc-value" id="locAddress"></div>
+      </div>
+      <div class="loc-card">
+        <div class="loc-label">Opening Hours</div>
+        <div class="loc-value" id="locHours"></div>
+      </div>
+      <div class="loc-card">
+        <div class="loc-label">Concierge Phone</div>
+        <div class="loc-value" id="locPhone"></div>
+      </div>
+    </div>
+    <div class="loc-link-wrap">
+      <a class="loc-link" id="locMapLink" href="#" target="_blank" rel="noopener noreferrer">Open in Google Maps</a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- ================= FOOTER ================= -->
+<footer>
+  <div class="footer-brand">NORAH — WESTERN COLLECTION</div>
+  <div class="footer-copy">© <span id="footerYear"></span> NORAH. All rights reserved.</div>
+  <div class="footer-credit">Designed &amp; Developed by Muhammed Irfan &bull; <a class="footer-mail" href="mailto:irfan567599@gmail.com">irfan567599@gmail.com</a></div>
+</footer>
+
+<!-- ================= FOCUS MODE (JUMP-OUT ZOOM) ================= -->
+<div class="dress-focus-modal" id="focusModal" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Dress details">
+  <button class="focus-close-btn" onclick="closeFocus()" aria-label="Close">&times;</button>
+  <div class="focus-dress-stage">
+    <img id="focusImg" alt="">
+  </div>
+  <div class="focus-info-box">
+    <div class="focus-cat" id="focusCat"></div>
+    <h3 class="focus-name" id="focusName"></h3>
+    <div class="focus-price" id="focusPrice"></div>
+    <div class="focus-size-label" id="focusSizeLabel">Select size</div>
+    <div class="size-row" id="focusSizes"></div>
+    <button class="btn-whatsapp" id="focusOrderBtn" onclick="orderFocus()">Order on WhatsApp</button>
+  </div>
+</div>
+
+<!-- ================= ADMIN PANEL ================= -->
+<div class="admin-panel hidden" id="admin-panel" role="dialog" aria-modal="true" aria-label="Owner console">
+  <div class="admin-top">
+    <div class="admin-title">Owner Console</div>
+    <div>
+      <button class="admin-logout hidden" id="logoutBtn" onclick="logoutAdmin()">Lock</button>
+      <button class="admin-close" onclick="closeAdmin()" aria-label="Close admin">&times;</button>
+    </div>
+  </div>
+
+  <!-- Login -->
+  <div id="adminLogin" class="admin-login">
+    <h3>Owner Access</h3>
+    <p>Enter your PIN to manage the boutique.</p>
+    <input type="password" id="pinInput" class="field" placeholder="PIN" autocomplete="off" maxlength="20">
+    <button class="btn-primary" id="pinBtn" onclick="submitPin()">Unlock</button>
+    <div class="lock-msg" id="loginMsg"></div>
+  </div>
+
+  <!-- Authenticated content -->
+  <div id="adminContent" class="hidden">
+    <div class="admin-tabs">
+      <button class="admin-tab active" data-tab="rail" onclick="switchTab('rail')">1. Rail Showcase (3 Dresses)</button>
+      <button class="admin-tab" data-tab="catalog" onclick="switchTab('catalog')">Catalog Collection</button>
+      <button class="admin-tab" data-tab="types" onclick="switchTab('types')">Dress Types</button>
+      <button class="admin-tab" data-tab="settings" onclick="switchTab('settings')">Logo, Location &amp; Security</button>
+    </div>
+
+    <div class="admin-body">
+      <!-- Tab 1: Rail -->
+      <div class="admin-pane active" data-pane="rail">
+        <p class="section-desc" style="margin-bottom:20px">Edit each of the three hanger slots. Upload transparent PNG images (JPG and WEBP also work, up to 1.5 MB).</p>
+        <div class="editor-grid" id="railEditor"></div>
+      </div>
+
+      <!-- Tab 2: Catalog -->
+      <div class="admin-pane" data-pane="catalog">
+        <p class="section-desc" style="margin-bottom:20px">Manage product cards, prices, sizes and sold-out status.</p>
+        <div class="editor-grid" id="catEditor"></div>
+      </div>
+
+      <!-- Tab 3: Dress Types -->
+      <div class="admin-pane" data-pane="types">
+        <div class="section-box">
+          <h4>Dress Types</h4>
+          <p class="note">Comma-separated list. The first four appear as category cards on the homepage.</p>
+          <label class="field-label" for="catInput">Categories</label>
+          <textarea class="field" id="catInput" maxlength="600"></textarea>
+          <button class="btn-primary" onclick="saveCategories()">Save Dress Types</button>
+        </div>
+      </div>
+
+      <!-- Tab 4: Logo, Location & Security -->
+      <div class="admin-pane" data-pane="settings">
+        <div class="section-box">
+          <h4>Logo</h4>
+          <p class="note">Shown in the sticky header above the brand name.</p>
+          <input type="file" accept="image/png,image/jpeg,image/webp" class="field" id="logoFile" onchange="onLogoFile(this)">
+          <div class="editor-preview" style="max-width:200px"><img id="logoPreview" alt="" class="hidden"></div>
+          <button class="btn-primary" onclick="saveLogo()">Save Logo</button>
+          <button class="btn-ghost danger" onclick="removeLogo()">Remove Logo</button>
+        </div>
+
+        <div class="section-box">
+          <h4>Location &amp; Contact</h4>
+          <label class="field-label" for="locAddressInput">Address</label>
+          <input class="field" id="locAddressInput" maxlength="200">
+          <label class="field-label" for="locHoursInput">Opening Hours</label>
+          <input class="field" id="locHoursInput" maxlength="200">
+          <div class="two-col">
+            <div>
+              <label class="field-label" for="locPhoneInput">Concierge Phone</label>
+              <input class="field" id="locPhoneInput" maxlength="30">
+            </div>
+            <div>
+              <label class="field-label" for="waInput">WhatsApp Number (country code, digits only)</label>
+              <input class="field" id="waInput" maxlength="15" inputmode="numeric">
+            </div>
+          </div>
+          <label class="field-label" for="mapInput">Google Maps Link (https://)</label>
+          <input class="field" id="mapInput" maxlength="400">
+          <button class="btn-primary" onclick="saveLocation()">Save Location</button>
+        </div>
+
+        <div class="section-box">
+          <h4>Security</h4>
+          <p class="note">Set a custom PIN (4 to 20 characters). Once set, the default PINs stop working. Stored as a SHA-256 hash only.</p>
+          <div class="two-col">
+            <div>
+              <label class="field-label" for="pinNew">New PIN</label>
+              <input type="password" class="field" id="pinNew" maxlength="20" autocomplete="new-password">
+            </div>
+            <div>
+              <label class="field-label" for="pinConfirm">Confirm PIN</label>
+              <input type="password" class="field" id="pinConfirm" maxlength="20" autocomplete="new-password">
+            </div>
+          </div>
+          <button class="btn-primary" onclick="setCustomPin()">Save Custom PIN</button>
+          <button class="btn-ghost" onclick="resetPin()">Restore Default PIN</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function () {
+  'use strict';
+
+  /* ---------- Constants ---------- */
+  const KEY = 'norah_site_v1';
+  const LOCK_KEY = 'norah_lock_v1';
+  const PIN_KEY = 'norah_pin_hash_v1';
+  // SHA-256 hashes of the default PINs. No plain-text PIN exists in this file.
+  const DEFAULT_PIN_HASHES = [
+    '052faf92913ca3899a48fe1282cb505bc5d597235b50d76973bee228f9aa763d',
+    '03ac674216f3e15c761ee1a5e255f067953623c8b388b4459e13f978d7c846f4'
+  ];
+  const MAX_FAILS = 3;
+  const LOCK_MS = 5 * 60 * 1000;
+  const MAX_IMG_BYTES = 1500 * 1024;
+
+  /* ---------- Helpers ---------- */
+  function dressSvg(color) {
+    const svg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 160">' +
+      '<path d="M44 18 Q60 30 76 18 L92 34 L84 46 L92 150 L28 150 L36 46 L28 34 Z" fill="' + color +
+      '" stroke="#a68246" stroke-width="1.5" opacity="0.92"/></svg>';
+    return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+  }
+  const PLACEHOLDER = dressSvg('#d6c3a3');
+
+  function escapeHtml(v) {
+    return String(v == null ? '' : v).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+  function isSafeImage(u) {
+    return typeof u === 'string' && (/^data:image\/(png|jpeg|webp);base64,[A-Za-z0-9+/=]+$/.test(u) ||
+      u.indexOf('data:image/svg+xml;charset=utf-8,') === 0);
+  }
+  function safeSrc(u) { return isSafeImage(u) ? u : PLACEHOLDER; }
+  function safeUrl(u) { return typeof u === 'string' && /^https:\/\/[^\s"'<>]+$/.test(u) ? u : '#'; }
+  function clean(v, max) {
+    return String(v == null ? '' : v).replace(/[\u0000-\u001f\u007f]/g, '').trim().slice(0, max);
+  }
+  function parseSizes(str) {
+    const seen = [];
+    String(str || '').split(',').forEach(function (s) {
+      const c = clean(s, 12);
+      if (c && seen.indexOf(c) === -1 && seen.length < 12) seen.push(c);
+    });
+    return seen;
+  }
+  function $(id) { return document.getElementById(id); }
+  function val(id) { return $(id).value; }
+
+  let toastTimer = null;
+  function toast(msg) {
+    const t = $('toast');
+    t.textContent = msg;
+    t.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { t.classList.remove('show'); }, 2600);
+  }
+
+  /* ---------- State ---------- */
+  function defaultState() {
+    return {
+      logo: '',
+      whatsapp: '919999999999',
+      location: {
+        address: 'Shop 12, Main Market Road, Your City',
+        hours: 'Mon–Sat · 10:00 AM – 9:00 PM · Sun · 11:00 AM – 7:00 PM',
+        phone: '+91 99999 99999',
+        mapUrl: 'https://maps.google.com/?q=NORAH+Western+Collection'
+      },
+      categories: ['Co-ord Sets', 'Gowns', 'T-Shirts', 'Pants', 'Dresses'],
+      rail: [
+        { category: 'Co-ord Sets', name: 'Blush Floral Co-ord', price: '₹1,890', sizeMode: 'custom', sizes: ['S', 'M', 'L', 'XL'], image: dressSvg('#e8c9b8') },
+        { category: 'Gowns', name: 'Ivory Tiered Gown', price: '₹2,490', sizeMode: 'free', sizes: [], image: dressSvg('#f3ebdc') },
+        { category: 'T-Shirts', name: 'Classic Gold Tee', price: '₹690', sizeMode: 'custom', sizes: ['S', 'M', 'L'], image: dressSvg('#d6c3a3') }
+      ],
+      products: [
+        { name: 'Blush Floral Co-ord', category: 'Co-ord Sets', price: '₹1,890', sizes: ['S', 'M', 'L', 'XL'], soldOut: false, image: dressSvg('#e8c9b8') },
+        { name: 'Ivory Tiered Gown', category: 'Gowns', price: '₹2,490', sizes: [], soldOut: false, image: dressSvg('#f3ebdc') },
+        { name: 'Classic Gold Tee', category: 'T-Shirts', price: '₹690', sizes: ['S', 'M', 'L'], soldOut: true, image: dressSvg('#d6c3a3') },
+        { name: 'Denim Wide Pants', category: 'Pants', price: '₹1,250', sizes: ['4Y', '6Y', '8Y', '10Y'], soldOut: false, image: dressSvg('#b9c6d3') },
+        { name: 'Sunset Pleated Dress', category: 'Dresses', price: '₹1,650', sizes: ['S', 'M', 'L', 'XL'], soldOut: false, image: dressSvg('#f0c9a8') }
+      ]
+    };
+  }
+
+  function loadState() {
+    const d = defaultState();
+    try {
+      const saved = JSON.parse(localStorage.getItem(KEY) || 'null');
+      if (saved && typeof saved === 'object') {
+        if (typeof saved.logo === 'string') d.logo = saved.logo;
+        if (typeof saved.whatsapp === 'string') d.whatsapp = saved.whatsapp;
+        if (saved.location && typeof saved.location === 'object') d.location = Object.assign({}, d.location, saved.location);
+        if (Array.isArray(saved.categories)) d.categories = saved.categories.map(String).slice(0, 12);
+        if (Array.isArray(saved.rail) && saved.rail.length === 3) d.rail = saved.rail;
+        if (Array.isArray(saved.products)) d.products = saved.products;
+      }
+    } catch (e) { /* corrupt storage: fall back to defaults */ }
+    return d;
+  }
+
+  let state = defaultState();
+  let adminAuthed = false;           // in-memory only: resets on reload
+  let activeFilter = 'All';
+  let cardSizes = {};
+  let focusItem = null;
+  let focusSize = '';
+  let pendingLogo = null;
+  let pendingImages = { rail: {}, products: {} };
+
+  function saveState() {
+    if (!adminAuthed) { toast('Admin session required.'); return false; }
+    try {
+      localStorage.setItem(KEY, JSON.stringify(state));
+      return true;
+    } catch (e) {
+      toast('Storage is full. Try smaller images.');
+      return false;
+    }
+  }
+  function requireAuth() {
+    if (adminAuthed) return true;
+    toast('Admin session required.');
+    return false;
+  }
+
+  /* ---------- Rendering: header, rail, cards, catalog, location ---------- */
+  function renderHeader() {
+    const img = $('brandLogo');
+    if (isSafeImage(state.logo) && state.logo.indexOf('data:image/svg') !== 0) {
+      img.src = state.logo;
+      img.classList.remove('hidden');
+    } else {
+      img.removeAttribute('src');
+      img.classList.add('hidden');
+    }
+  }
+
+  function renderRail() {
+    $('railGrid').innerHTML = state.rail.map(function (s, i) {
+      return '<div class="rail-dress-slot" role="button" tabindex="0" aria-label="View ' + escapeHtml(s.name) +
+        '" onclick="openFocus(' + i + ')" onkeydown="if(event.key===\'Enter\')openFocus(' + i + ')">' +
+        '<div class="hanger-hook"></div><div class="hanger-shoulders"></div>' +
+        '<div class="rail-dress-media"><img src="' + escapeHtml(safeSrc(s.image)) + '" alt="' + escapeHtml(s.name) + '"></div>' +
+        '<div class="rail-dress-tag">' + escapeHtml(s.category) + '</div>' +
+        '</div>';
+    }).join('');
+  }
+
+  function renderVisualCards() {
+    $('visualCards').innerHTML = state.categories.slice(0, 4).map(function (c, k) {
+      const matches = state.products.filter(function (p) { return p.category === c; });
+      const cover = matches[0];
+      return '<button class="cat-card" onclick="setFilter(' + k + ')">' +
+        '<div class="cat-card-img"><img src="' + escapeHtml(safeSrc(cover ? cover.image : '')) + '" alt=""></div>' +
+        '<span class="cat-card-name">' + escapeHtml(c) + '</span>' +
+        '<span class="cat-card-count">' + matches.length + ' piece' + (matches.length === 1 ? '' : 's') + '</span>' +
+        '</button>';
+    }).join('');
+  }
+
+  function renderFilters() {
+    const names = ['All'].concat(state.categories);
+    $('filterPills').innerHTML = names.map(function (n, k) {
+      const idx = k - 1;
+      const active = activeFilter === n ? ' active' : '';
+      return '<button class="filter-pill' + active + '" onclick="setFilter(' + idx + ')">' + escapeHtml(n) + '</button>';
+    }).join('');
+  }
+
+  function setFilter(k) {
+    activeFilter = k < 0 ? 'All' : (state.categories[k] || 'All');
+    renderFilters();
+    renderProducts();
+    if (k !== undefined) {
+      const c = $('collection');
+      if (c) c.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  }
+
+  function renderProducts() {
+    const list = activeFilter === 'All'
+      ? state.products
+      : state.products.filter(function (p) { return p.category === activeFilter; });
+    if (!list.length) {
+      $('productGrid').innerHTML = '<p class="empty">No pieces in this category yet.</p>';
+      return;
+    }
+    $('productGrid').innerHTML = list.map(function (p) {
+      const i = state.products.indexOf(p);
+      const sel = cardSizes[i] || '';
+      const sizesHtml = p.sizes.length
+        ? '<div class="product-sizes">' + p.sizes.map(function (z, k) {
+            return '<button class="size-pill' + (z === sel ? ' active' : '') + '" onclick="selectCardSize(' + i + ',' + k + ')">' + escapeHtml(z) + '</button>';
+          }).join('') + '</div>'
+        : '<div class="product-sizes size-static">Free Size</div>';
+      return '<article class="product-card">' +
+        '<div class="product-media"><img src="' + escapeHtml(safeSrc(p.image)) + '" alt="' + escapeHtml(p.name) + '">' +
+        (p.soldOut ? '<span class="sold-badge">Sold Out</span>' : '') + '</div>' +
+        '<div class="product-body">' +
+        '<div class="product-cat">' + escapeHtml(p.category) + '</div>' +
+        '<h3 class="product-name">' + escapeHtml(p.name) + '</h3>' +
+        '<div class="product-price">' + escapeHtml(p.price) + '</div>' +
+        sizesHtml +
+        '<button class="btn-whatsapp"' + (p.soldOut ? ' disabled' : '') + ' onclick="orderProduct(' + i + ')">Order on WhatsApp</button>' +
+        '</div></article>';
+    }).join('');
+  }
+
+  function selectCardSize(i, k) {
+    const p = state.products[i];
+    if (!p || !p.sizes[k]) return;
+    cardSizes[i] = p.sizes[k];
+    renderProducts();
+  }
+
+  function buildOrderUrl(item, size) {
+    const msg = [
+      'Hello NORAH, I would like to place an order:',
+      'Brand Name: NORAH — Western Collection',
+      'Dress Name: ' + item.name,
+      'Category: ' + item.category,
+      'Selected Size: ' + size,
+      'Price: ' + item.price
+    ].join('\n');
+    return 'https://wa.me/' + state.whatsapp.replace(/\D/g, '') + '?text=' + encodeURIComponent(msg);
+  }
+
+  function orderProduct(i) {
+    const p = state.products[i];
+    if (!p || p.soldOut) return;
+    if (p.sizes.length && !cardSizes[i]) { toast('Please select a size first.'); return; }
+    const size = p.sizes.length ? cardSizes[i] : 'Free Size';
+    window.open(buildOrderUrl(p, size), '_blank', 'noopener,noreferrer');
+  }
+
+  function renderLocation() {
+    const loc = state.location;
+    $('locAddress').textContent = loc.address;
+    $('locHours').textContent = loc.hours;
+    $('locPhone').textContent = loc.phone;
+    $('locMapLink').href = safeUrl(loc.mapUrl);
+  }
+
+  /* ---------- Focus mode (jump-out zoom) ---------- */
+  function openFocus(i) {
+    const s = state.rail[i];
+    if (!s) return;
+    const sizes = (s.sizeMode === 'custom' && s.sizes.length) ? s.sizes : ['Free Size'];
+    focusItem = { name: s.name, category: s.category, price: s.price, sizes: sizes };
+    focusSize = sizes[0];
+    const img = $('focusImg');
+    img.src = safeSrc(s.image);
+    img.alt = s.name;
+    $('focusCat').textContent = s.category;
+    $('focusName').textContent = s.name;
+    $('focusPrice').textContent = s.price;
+    $('focusSizeLabel').textContent = sizes.length === 1 && sizes[0] === 'Free Size' ? 'Size' : 'Select size';
+    renderFocusSizes();
+    $('focusModal').classList.add('active');
+    $('focusModal').setAttribute('aria-hidden', 'false');
+    document.body.classList.add('rail-focus-open');
+  }
+
+  function renderFocusSizes() {
+    if (!focusItem) return;
+    $('focusSizes').innerHTML = focusItem.sizes.map(function (z, k) {
+      const active = z === focusSize ? ' active' : '';
+      return '<button class="size-pill' + active + '" onclick="selectFocusSize(' + k + ')">' + escapeHtml(z) + '</button>';
+    }).join('');
+  }
+
+  function selectFocusSize(k) {
+    if (!focusItem || !focusItem.sizes[k]) return;
+    focusSize = focusItem.sizes[k];
+    renderFocusSizes();
+  }
+
+  function orderFocus() {
+    if (!focusItem) return;
+    window.open(buildOrderUrl(focusItem, focusSize), '_blank', 'noopener,noreferrer');
+  }
+
+  function closeFocus() {
+    $('focusModal').classList.remove('active');
+    $('focusModal').setAttribute('aria-hidden', 'true');
+    document.body.classList.remove('rail-focus-open');
+  }
+
+  /* ---------- Security: PIN hashing, lockout, secret trigger ---------- */
+  async function hashPin(pin) {
+    if (!window.crypto || !window.crypto.subtle) throw new Error('no-subtle');
+    const buf = await window.crypto.subtle.digest('SHA-256', new TextEncoder().encode(pin));
+    return Array.from(new Uint8Array(buf)).map(function (b) { return b.toString(16).padStart(2, '0'); }).join('');
+  }
+
+  function getLock() {
+    try {
+      const l = JSON.parse(localStorage.getItem(LOCK_KEY) || 'null');
+      if (l && typeof l === 'object') return { fails: Number(l.fails) || 0, until: Number(l.until) || 0 };
+    } catch (e) { /* ignore */ }
+    return { fails: 0, until: 0 };
+  }
+  function setLock(l) {
+    try { localStorage.setItem(LOCK_KEY, JSON.stringify(l)); } catch (e) { /* ignore */ }
+  }
+
+  let lockTimer = null;
+  function renderLockState() {
+    const lock = getLock();
+    const remaining = lock.until - Date.now();
+    const input = $('pinInput');
+    const btn = $('pinBtn');
+    if (remaining > 0) {
+      input.disabled = true;
+      btn.disabled = true;
+      $('loginMsg').textContent = 'Too many attempts. Try again in ' + Math.ceil(remaining / 1000) + ' seconds.';
+      if (!lockTimer) lockTimer = setInterval(renderLockState, 1000);
+    } else {
+      input.disabled = false;
+      btn.disabled = false;
+      if (lockTimer) {
+        clearInterval(lockTimer);
+        lockTimer = null;
+        $('loginMsg').textContent = '';
+      }
+    }
+  }
+
+  async function submitPin() {
+    const lock = getLock();
+    if (lock.until - Date.now() > 0) { renderLockState(); return; }
+    const pin = val('pinInput').trim();
+    if (!/^.{4,20}$/.test(pin)) { $('loginMsg').textContent = 'Enter your PIN (4 to 20 characters).'; return; }
+    let hash;
+    try {
+      hash = await hashPin(pin);
+    } catch (e) {
+      $('loginMsg').textContent = 'This browser cannot verify PINs. Open the page over HTTPS or localhost.';
+      return;
+    }
+    $('pinInput').value = '';
+    const custom = localStorage.getItem(PIN_KEY);
+    const valid = custom ? hash === custom : DEFAULT_PIN_HASHES.indexOf(hash) !== -1;
+    if (valid) {
+      setLock({ fails: 0, until: 0 });
+      adminAuthed = true;
+      $('loginMsg').textContent = '';
+      showAdminContent();
+      return;
+    }
+    const fails = lock.fails + 1;
+    if (fails >= MAX_FAILS) {
+      setLock({ fails: 0, until: Date.now() + LOCK_MS });
+      renderLockState();
+    } else {
+      setLock({ fails: fails, until: 0 });
+      $('loginMsg').textContent = 'Incorrect PIN. ' + (MAX_FAILS - fails) + ' attempt(s) left.';
+    }
+  }
+
+  let taps = 0;
+  let tapTimer = null;
+  function handleSecretTrigger() {
+    taps++;
+    clearTimeout(tapTimer);
+    tapTimer = setTimeout(function () { taps = 0; }, 1500);
+    if (taps >= 5) {
+      taps = 0;
+      openAdmin();
+    }
+  }
+
+  function openAdmin() {
+    $('admin-panel').classList.remove('hidden');
+    document.body.style.overflow = 'hidden';
+    if (adminAuthed) showAdminContent(); else showLogin();
+  }
+  function closeAdmin() {
+    $('admin-panel').classList.add('hidden');
+    document.body.style.overflow = '';
+  }
+  function showLogin() {
+    $('adminLogin').classList.remove('hidden');
+    $('adminContent').classList.add('hidden');
+    $('logoutBtn').classList.add('hidden');
+    renderLockState();
+  }
+  function showAdminContent() {
+    $('adminLogin').classList.add('hidden');
+    $('adminContent').classList.remove('hidden');
+    $('logoutBtn').classList.remove('hidden');
+    renderAllEditors();
+  }
+  function logoutAdmin() {
+    adminAuthed = false;
+    pendingLogo = null;
+    pendingImages = { rail: {}, products: {} };
+    showLogin();
+    toast('Admin session locked.');
+  }
+
+  function switchTab(name) {
+    document.querySelectorAll('.admin-tab').forEach(function (b) {
+      b.classList.toggle('active', b.getAttribute('data-tab') === name);
+    });
+    document.querySelectorAll('.admin-pane').forEach(function (p) {
+      p.classList.toggle('active', p.getAttribute('data-pane') === name);
+    });
+  }
+
+  /* ---------- Image upload (validated, stored as pending until saved) ---------- */
+  function readImage(file, cb) {
+    if (!file) return;
+    if (['image/png', 'image/jpeg', 'image/webp'].indexOf(file.type) === -1) {
+      toast('Please upload a PNG, JPG or WEBP image.');
+      return;
+    }
+    if (file.size > MAX_IMG_BYTES) {
+      toast('Image must be under 1.5 MB.');
+      return;
+    }
+    const r = new FileReader();
+    r.onload = function () { cb(String(r.result)); };
+    r.onerror = function () { toast('Could not read that image.'); };
+    r.readAsDataURL(file);
+  }
+
+  /* ---------- Admin editors ---------- */
+  function renderAllEditors() {
+    renderRailEditor();
+    renderCatalogEditor();
+    $('catInput').value = state.categories.join(', ');
+    renderLocationForm();
+  }
+
+  function renderRailEditor() {
+    const cards = state.rail.map(function (s, i) {
+      const preview = pendingImages.rail[i] || s.image;
+      return '<div class="editor-card">' +
+        '<h4>Hanger ' + (i + 1) + '</h4>' +
+        '<div class="editor-preview"><img class="pv-r-' + i + '" src="' + escapeHtml(safeSrc(preview)) + '" alt=""></div>' +
+        '<label class="field-label" for="rail-' + i + '-file">Transparent PNG</label>' +
+        '<input type="file" id="rail-' + i + '-file" accept="image/png,image/jpeg,image/webp" class="field" onchange="onRailFile(' + i + ', this)">' +
+        '<label class="field-label" for="rail-' + i + '-category">Category</label>' +
+        '<input class="field" id="rail-' + i + '-category" maxlength="40" value="' + escapeHtml(s.category) + '">' +
+        '<label class="field-label" for="rail-' + i + '-name">Dress Name</label>' +
+        '<input class="field" id="rail-' + i + '-name" maxlength="60" value="' + escapeHtml(s.name) + '">' +
+        '<label class="field-label" for="rail-' + i + '-price">Price</label>' +
+        '<input class="field" id="rail-' + i + '-price" maxlength="20" value="' + escapeHtml(s.price) + '">' +
+        '<label class="field-label" for="rail-' + i + '-mode">Size Mode</label>' +
+        '<select class="field" id="rail-' + i + '-mode">' +
+          '<option value="free"' + (s.sizeMode === 'free' ? ' selected' : '') + '>Free Size</option>' +
+          '<option value="custom"' + (s.sizeMode === 'custom' ? ' selected' : '') + '>Custom Sizes</option>' +
+        '</select>' +
+        '<label class="field-label" for="rail-' + i + '-sizes">Custom Sizes (comma-separated)</label>' +
+        '<input class="field" id="rail-' + i + '-sizes" maxlength="200" value="' + escapeHtml(s.sizes.join(', ')) + '" placeholder="S, M, L, XL">' +
+        '</div>';
+    }).join('');
+    $('railEditor').innerHTML = cards +
+      '<div style="grid-column:1/-1"><button class="btn-primary" onclick="saveRail()">Save Rail Showcase</button></div>';
+  }
+
+  function onRailFile(i, input) {
+    if (!requireAuth()) { input.value = ''; return; }
+    readImage(input.files[0], function (d) {
+      pendingImages.rail[i] = d;
+      const img = document.querySelector('.pv-r-' + i);
+      if (img) img.src = d;
+    });
+  }
+
+  function saveRail() {
+    if (!requireAuth()) return;
+    const next = state.rail.map(function (s, i) {
+      const sizes = parseSizes(val('rail-' + i + '-sizes'));
+      const wantsCustom = val('rail-' + i + '-mode') === 'custom' && sizes.length > 0;
+      return {
+        category: clean(val('rail-' + i + '-category'), 40) || 'Collection',
+        name: clean(val('rail-' + i + '-name'), 60) || 'Untitled',
+        price: clean(val('rail-' + i + '-price'), 20),
+        sizeMode: wantsCustom ? 'custom' : 'free',
+        sizes: wantsCustom ? sizes : [],
+        image: pendingImages.rail[i] || s.image
+      };
+    });
+    state.rail = next;
+    pendingImages.rail = {};
+    if (saveState()) {
+      renderRail();
+      renderRailEditor();
+      toast('Rail showcase saved.');
+    }
+  }
+
+  function readCatalogDraft() {
+    return state.products.map(function (p, i) {
+      return {
+        name: clean(val('p-' + i + '-name'), 60) || 'Untitled',
+        category: clean(val('p-' + i + '-cat'), 40) || 'Collection',
+        price: clean(val('p-' + i + '-price'), 20),
+        sizes: parseSizes(val('p-' + i + '-sizes')),
+        soldOut: $('p-' + i + '-sold').checked,
+        image: pendingImages.products[i] || p.image
+      };
+    });
+  }
+
+  function renderCatalogEditor() {
+    const cards = state.products.map(function (p, i) {
+      const cats = state.categories.indexOf(p.category) === -1 ? state.categories.concat([p.category]) : state.categories;
+      const preview = pendingImages.products[i] || p.image;
+      return '<div class="editor-card">' +
+        '<h4>Product ' + (i + 1) + '</h4>' +
+        '<div class="editor-preview"><img class="pv-p-' + i + '" src="' + escapeHtml(safeSrc(preview)) + '" alt=""></div>' +
+        '<input type="file" accept="image/png,image/jpeg,image/webp" class="field" aria-label="Product image" onchange="onProductFile(' + i + ', this)">' +
+        '<label class="field-label" for="p-' + i + '-name">Name</label>' +
+        '<input class="field" id="p-' + i + '-name" maxlength="60" value="' + escapeHtml(p.name) + '">' +
+        '<label class="field-label" for="p-' + i + '-cat">Category</label>' +
+        '<select class="field" id="p-' + i + '-cat">' + cats.map(function (c) {
+          return '<option value="' + escapeHtml(c) + '"' + (c === p.category ? ' selected' : '') + '>' + escapeHtml(c) + '</option>';
+        }).join('') + '</select>' +
+        '<label class="field-label" for="p-' + i + '-price">Price</label>' +
+        '<input class="field" id="p-' + i + '-price" maxlength="20" value="' + escapeHtml(p.price) + '">' +
+        '<label class="field-label" for="p-' + i + '-sizes">Sizes (blank = Free Size)</label>' +
+        '<input class="field" id="p-' + i + '-sizes" maxlength="200" value="' + escapeHtml(p.sizes.join(', ')) + '" placeholder="S, M, L, XL">' +
+        '<label class="check"><input type="checkbox" id="p-' + i + '-sold"' + (p.soldOut ? ' checked' : '') + '> Sold Out</label>' +
+        '<button class="btn-ghost danger" onclick="removeProduct(' + i + ')">Remove</button>' +
+        '</div>';
+    }).join('');
+    $('catEditor').innerHTML = cards +
+      '<div style="grid-column:1/-1">' +
+      '<button class="btn-ghost" onclick="addProduct()">+ Add Product</button>' +
+      '<button class="btn-primary" onclick="saveCatalog()">Save Catalog</button></div>';
+  }
+
+  function onProductFile(i, input) {
+    if (!requireAuth()) { input.value = ''; return; }
+    readImage(input.files[0], function (d) {
+      pendingImages.products[i] = d;
+      const img = document.querySelector('.pv-p-' + i);
+      if (img) img.src = d;
+    });
+  }
+
+  function saveCatalog() {
+    if (!requireAuth()) return;
+    state.products = readCatalogDraft();
+    pendingImages.products = {};
+    cardSizes = {};
+    if (saveState()) {
+      renderVisualCards();
+      renderFilters();
+      renderProducts();
+      renderCatalogEditor();
+      toast('Catalog saved.');
+    }
+  }
+
+  function addProduct() {
+    if (!requireAuth()) return;
+    state.products = readCatalogDraft();
+    state.products.push({
+      name: 'New Piece', category: state.categories[0] || 'Collection', price: '₹0',
+      sizes: [], soldOut: false, image: dressSvg('#d6c3a3')
+    });
+    pendingImages.products = {};
+    cardSizes = {};
+    if (saveState()) { renderVisualCards(); renderProducts(); renderCatalogEditor(); }
+  }
+
+  function removeProduct(i) {
+    if (!requireAuth()) return;
+    if (!window.confirm('Remove this product from the catalog?')) return;
+    const draft = readCatalogDraft();
+    draft.splice(i, 1);
+    state.products = draft;
+    pendingImages.products = {};
+    cardSizes = {};
+    if (saveState()) { renderVisualCards(); renderFilters(); renderProducts(); renderCatalogEditor(); }
+  }
+
+  function saveCategories() {
+    if (!requireAuth()) return;
+    const list = [];
+    val('catInput').split(',').forEach(function (s) {
+      const c = clean(s, 40);
+      if (c && list.indexOf(c) === -1 && list.length < 12) list.push(c);
+    });
+    if (!list.length) { toast('Add at least one dress type.'); return; }
+    state.categories = list;
+    if (activeFilter !== 'All' && list.indexOf(activeFilter) === -1) activeFilter = 'All';
+    if (saveState()) {
+      renderVisualCards();
+      renderFilters();
+      renderProducts();
+      renderCatalogEditor();
+      toast('Dress types saved.');
+    }
+  }
+
+  function onLogoFile(input) {
+    if (!requireAuth()) { input.value = ''; return; }
+    readImage(input.files[0], function (d) {
+      pendingLogo = d;
+      const img = $('logoPreview');
+      img.src = d;
+      img.classList.remove('hidden');
+    });
+  }
+
+  function saveLogo() {
+    if (!requireAuth()) return;
+    if (!pendingLogo) { toast('Choose a logo image first.'); return; }
+    state.logo = pendingLogo;
+    pendingLogo = null;
+    if (saveState()) { renderHeader(); toast('Logo saved.'); }
+  }
+
+  function removeLogo() {
+    if (!requireAuth()) return;
+    state.logo = '';
+    pendingLogo = null;
+    $('logoPreview').removeAttribute('src');
+    $('logoPreview').classList.add('hidden');
+    if (saveState()) { renderHeader(); toast('Logo removed.'); }
+  }
+
+  function renderLocationForm() {
+    const loc = state.location;
+    $('locAddressInput').value = loc.address;
+    $('locHoursInput').value = loc.hours;
+    $('locPhoneInput').value = loc.phone;
+    $('mapInput').value = loc.mapUrl;
+    $('waInput').value = state.whatsapp;
+  }
+
+  function saveLocation() {
+    if (!requireAuth()) return;
+    const map = clean(val('mapInput'), 400);
+    const wa = val('waInput').replace(/\D/g, '');
+    if (!/^https:\/\/[^\s"'<>]+$/.test(map)) { toast('Map link must start with https://'); return; }
+    if (wa.length < 8 || wa.length > 15) { toast('WhatsApp number needs 8 to 15 digits.'); return; }
+    state.location = {
+      address: clean(val('locAddressInput'), 200),
+      hours: clean(val('locHoursInput'), 200),
+      phone: clean(val('locPhoneInput'), 30),
+      mapUrl: map
+    };
+    state.whatsapp = wa;
+    if (saveState()) { renderLocation(); renderLocationForm(); toast('Location saved.'); }
+  }
+
+  async function setCustomPin() {
+    if (!requireAuth()) return;
+    const a = val('pinNew');
+    const b = val('pinConfirm');
+    if (!/^.{4,20}$/.test(a)) { toast('PIN must be 4 to 20 characters.'); return; }
+    if (a !== b) { toast('The PINs do not match.'); return; }
+    try {
+      const hash = await hashPin(a);
+      localStorage.setItem(PIN_KEY, hash);
+      $('pinNew').value = '';
+      $('pinConfirm').value = '';
+      toast('Custom PIN saved. Default PINs are now disabled.');
+    } catch (e) {
+      toast('Could not save PIN in this browser.');
+    }
+  }
+
+  function resetPin() {
+    if (!requireAuth()) return;
+    try { localStorage.removeItem(PIN_KEY); } catch (e) { /* ignore */ }
+    toast('Default PIN restored.');
+  }
+
+  /* ---------- Boot ---------- */
+  function init() {
+    state = loadState();
+    renderHeader();
+    renderRail();
+    renderVisualCards();
+    renderFilters();
+    renderProducts();
+    renderLocation();
+    $('footerYear').textContent = String(new Date().getFullYear());
+    $('pinInput').addEventListener('keydown', function (e) { if (e.key === 'Enter') submitPin(); });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') {
+        closeFocus();
+        if (!$('admin-panel').classList.contains('hidden')) closeAdmin();
+      }
+    });
+  }
+
+  // Expose handlers used by inline attributes
+  const handlers = {
+    handleSecretTrigger, openFocus, closeFocus, selectFocusSize, orderFocus,
+    selectCardSize, orderProduct, setFilter, submitPin, logoutAdmin, closeAdmin,
+    switchTab, onRailFile, saveRail, onProductFile, saveCatalog, addProduct,
+    removeProduct, saveCategories, onLogoFile, saveLogo, removeLogo,
+    saveLocation, setCustomPin, resetPin
+  };
+  Object.keys(handlers).forEach(function (k) { window[k] = handlers[k]; });
+
+  document.addEventListener('DOMContentLoaded', init);
+})();
+</script>
+</body>
+</html>
