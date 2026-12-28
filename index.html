@@ -124,7 +124,7 @@ section { padding: 64px 0; }
 }
 .cat-card:hover { transform: translateY(-3px); box-shadow: 0 12px 26px rgba(24, 22, 21, 0.07); border-color: var(--gold-light); }
 .cat-card-img { width: 100%; aspect-ratio: 3 / 4; display: flex; align-items: center; justify-content: center; background: #ffffff; }
-.cat-card-img img { width: 100%; height: 100%; object-fit: contain; mix-blend-mode: multiply; }
+.cat-card-img img { width: 100%; height: 100%; object-fit: contain; mix-blend-mode: multiply; filter: contrast(1.03) saturate(1.04); }
 .cat-card-name { font-size: 13px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; }
 .cat-card-count { font-size: 11px; color: var(--muted); }
 
@@ -146,7 +146,7 @@ section { padding: 64px 0; }
 .product-media { position: relative; background: #ffffff; aspect-ratio: 3 / 4; display: flex; align-items: center; justify-content: center; padding: 12px; }
 .product-media img {
   width: 100%; height: 100%; object-fit: contain; mix-blend-mode: multiply;
-  image-rendering: auto; filter: drop-shadow(0 12px 14px rgba(24, 22, 21, 0.14));
+  image-rendering: auto; filter: contrast(1.03) saturate(1.04);
 }
 .product-card.is-sold .product-media img { opacity: 0.55; filter: grayscale(0.4); }
 .sold-badge {
@@ -533,7 +533,7 @@ footer { background: var(--text); color: #e9e2d6; text-align: center; padding: 4
   const DEFAULT_SIM_URL = 'https://3d-simulator-norahs.vercel.app';
   const MAX_FAILS = 3;
   const LOCK_MS = 5 * 60 * 1000;
-  const MAX_DIM = 1000;                 // px, longest side after processing
+  const MAX_DIM = 1600;                 // px, longest side after processing (high-DPI sharpness)
   const MAX_UPLOAD_BYTES = 12 * 1024 * 1024;
   const MAX_LOGO_BYTES = 1024 * 1024;
   const MAX_DOC_BYTES = 900000;         // Firestore documents are limited to 1 MiB
@@ -722,7 +722,7 @@ footer { background: var(--text); color: #e9e2d6; text-align: center; padding: 4
     let top = 0;
     function isWhite(p) {
       const i = p * 4;
-      return data[i] > 238 && data[i + 1] > 238 && data[i + 2] > 238;
+      return data[i] > 230 && data[i + 1] > 230 && data[i + 2] > 230;
     }
     function push(p) {
       if (!seen[p] && isWhite(p)) { seen[p] = 1; stack[top++] = p; }
@@ -738,6 +738,30 @@ footer { background: var(--text); color: #e9e2d6; text-align: center; padding: 4
       if (x < w - 1) push(p + 1);
       if (y > 0) push(p - w);
       if (y < h - 1) push(p + w);
+    }
+
+    // Soft feathering: light edge pixels touching the removed background fade out smoothly
+    // instead of leaving a hard white halo around the dress.
+    const fade = [];
+    for (let p = 0; p < n; p++) {
+      const i = p * 4;
+      if (data[i + 3] === 0) continue;
+      const x = p % w;
+      const y = (p - x) / w;
+      const touchesBg =
+        (x > 0 && data[(p - 1) * 4 + 3] === 0) ||
+        (x < w - 1 && data[(p + 1) * 4 + 3] === 0) ||
+        (y > 0 && data[(p - w) * 4 + 3] === 0) ||
+        (y < h - 1 && data[(p + w) * 4 + 3] === 0);
+      if (!touchesBg) continue;
+      const minc = Math.min(data[i], data[i + 1], data[i + 2]);
+      if (minc > 200) {
+        const a = Math.max(0, Math.min(1, (230 - minc) / 30));
+        fade.push(p, Math.round(255 * a));
+      }
+    }
+    for (let k = 0; k < fade.length; k += 2) {
+      data[fade[k] * 4 + 3] = fade[k + 1];
     }
   }
 
