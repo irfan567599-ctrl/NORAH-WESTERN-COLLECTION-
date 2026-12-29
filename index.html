@@ -64,7 +64,7 @@ header {
   text-transform: uppercase; color: var(--gold); margin-top: 6px; padding-left: 0.38em;
 }
 
-/* ---------- Hero + 3D simulator ---------- */
+/* ---------- Hero + live 3D boutique simulator ---------- */
 .hero-section {
   background: linear-gradient(180deg, var(--cream) 0%, var(--bg) 100%);
   padding: 40px 0 56px;
@@ -124,7 +124,10 @@ section { padding: 64px 0; }
 }
 .cat-card:hover { transform: translateY(-3px); box-shadow: 0 12px 26px rgba(24, 22, 21, 0.07); border-color: var(--gold-light); }
 .cat-card-img { width: 100%; aspect-ratio: 3 / 4; display: flex; align-items: center; justify-content: center; background: #ffffff; }
-.cat-card-img img { width: 100%; height: 100%; object-fit: contain; mix-blend-mode: multiply; filter: contrast(1.03) saturate(1.04); }
+.cat-card-img img {
+  width: 100%; height: 100%; object-fit: contain; mix-blend-mode: multiply;
+  filter: contrast(1.03) saturate(1.04);
+}
 .cat-card-name { font-size: 13px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; }
 .cat-card-count { font-size: 11px; color: var(--muted); }
 
@@ -189,6 +192,25 @@ section { padding: 64px 0; }
   background: var(--text); color: #ffffff; text-decoration: none; font-size: 12px; font-weight: 600;
   letter-spacing: 0.12em; text-transform: uppercase;
 }
+.ig-wrap { text-align: center; margin-top: 16px; }
+
+/* Instagram button */
+.ig-btn {
+  display: inline-flex; align-items: center; gap: 10px; padding: 12px 22px; border-radius: 999px;
+  border: 1px solid var(--gold); color: var(--text); background: #ffffff; text-decoration: none;
+  font-family: 'Cormorant Garamond', Georgia, serif; font-size: 17px; font-weight: 600; letter-spacing: 0.04em;
+  transition: background 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+}
+.ig-btn svg { width: 18px; height: 18px; flex: 0 0 auto; color: var(--gold); transition: color 0.25s ease; }
+.ig-btn:hover, .ig-btn:focus-visible { background: var(--text); color: #ffffff; border-color: var(--text); }
+.ig-btn:hover svg, .ig-btn:focus-visible svg { color: var(--gold-light); }
+.ig-btn-footer {
+  margin-top: 18px; padding: 9px 18px; font-size: 15px; color: var(--gold-light);
+  border-color: rgba(214, 195, 163, 0.45); background: transparent;
+}
+.ig-btn-footer svg { color: var(--gold-light); }
+.ig-btn-footer:hover, .ig-btn-footer:focus-visible { background: var(--gold-light); color: var(--text); border-color: var(--gold-light); }
+.ig-btn-footer:hover svg, .ig-btn-footer:focus-visible svg { color: var(--text); }
 
 /* Footer */
 footer { background: var(--text); color: #e9e2d6; text-align: center; padding: 40px 20px 36px; }
@@ -332,6 +354,12 @@ footer { background: var(--text); color: #e9e2d6; text-align: center; padding: 4
     <div class="loc-link-wrap">
       <a class="loc-link" id="locMapLink" href="#" target="_blank" rel="noopener noreferrer">Open in Google Maps</a>
     </div>
+    <div class="ig-wrap">
+      <a id="locIg" class="ig-btn" href="https://www.instagram.com/norah.western_collection" target="_blank" rel="noopener noreferrer">
+        <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.3" cy="6.7" r="0.9" fill="currentColor" stroke="none"/></svg>
+        <span id="locIgLabel">Follow on Instagram (@norah.western_collection)</span>
+      </a>
+    </div>
   </div>
 </section>
 
@@ -341,6 +369,10 @@ footer { background: var(--text); color: #e9e2d6; text-align: center; padding: 4
 <footer>
   <div class="footer-brand">NORAH — WESTERN COLLECTION</div>
   <div class="footer-copy">© 2026 All Rights Reserved.</div>
+  <a id="footerIg" class="ig-btn ig-btn-footer" href="https://www.instagram.com/norah.western_collection" target="_blank" rel="noopener noreferrer">
+    <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.3" cy="6.7" r="0.9" fill="currentColor" stroke="none"/></svg>
+    <span id="footerIgLabel">Follow on Instagram (@norah.western_collection)</span>
+  </a>
   <div class="footer-credit">Designed &amp; Developed by Muhammed Irfan &bull; <a class="footer-mail" href="mailto:irfan567599@gmail.com">irfan567599@gmail.com</a></div>
 </footer>
 
@@ -473,6 +505,13 @@ footer { background: var(--text); color: #e9e2d6; text-align: center; padding: 4
         </div>
 
         <div class="section-box">
+          <h4>Instagram</h4>
+          <p class="note">Shown as the "Follow on Instagram" button in the store section and the footer. Must be an instagram.com profile link.</p>
+          <label class="field-label" for="st-ig">Instagram Profile URL</label>
+          <input class="field" id="st-ig" maxlength="200" placeholder="https://www.instagram.com/norah.western_collection">
+        </div>
+
+        <div class="section-box">
           <h4>Brand Logo</h4>
           <p class="note">PNG, JPG or WEBP, up to 1 MB. Shown above the brand title.</p>
           <input class="field" id="st-logo" type="file" accept="image/png,image/jpeg,image/webp" onchange="onLogoPick(this)">
@@ -483,7 +522,7 @@ footer { background: var(--text); color: #e9e2d6; text-align: center; padding: 4
 
         <div class="section-box">
           <h4>Owner Security PIN</h4>
-          <p class="note">Set a custom PIN (4 to 20 characters). Once set, the default PINs stop working. Only a SHA-256 hash is stored.</p>
+          <p class="note">Set a custom PIN (4 to 20 characters). It is stored only as a salted SHA-256 hash, and the default PINs stop working once it is set.</p>
           <div class="two-col">
             <div>
               <label class="field-label" for="pinNew">New PIN</label>
@@ -522,21 +561,25 @@ footer { background: var(--text); color: #e9e2d6; text-align: center; padding: 4
   const STATE_REF = doc(db, 'boutique', 'mainState');
 
   /* ---------- Constants ---------- */
-  const CACHE_KEY = 'norah_cache_v2';
-  const LOCK_KEY = 'norah_lock_v2';
-  const PIN_KEY = 'norah_pin_hash_v2';
-  // SHA-256 hashes of the two default owner PINs. The PINs themselves are never stored in this file.
+  const CACHE_KEY = 'norah_cache_v3';
+  const LOCK_KEY = 'norah_lock_v3';
+  const PIN_KEY = 'norah_pin_rec_v3';
+  // Salted SHA-256 hashes of the two default owner PINs, computed as SHA-256(salt + "|" + pin).
+  // The PINs themselves are never stored in this file.
+  const DEFAULT_SALT = 'norah-boutique-v3';
   const DEFAULT_PIN_HASHES = [
-    '052faf92913ca3899a48fe1282cb505bc5d597235b50d76973bee228f9aa763d',
-    '03ac674216f3e15c761ee1a5e255f067953623c8b388b4459e13f978d7c846f4'
+    '9e081842adebeb902a692b273ade3a3a7bf7cd1cfcee098811566badeba6b39d',
+    '85a990c4719cc07e1b00a254aeb3f8a83379abb798fc3f84dea34de0fb26b83f'
   ];
   const DEFAULT_SIM_URL = 'https://3d-simulator-norahs.vercel.app';
-  const MAX_FAILS = 3;
-  const LOCK_MS = 5 * 60 * 1000;
-  const MAX_DIM = 1600;                 // px, longest side after processing (high-DPI sharpness)
+  const DEFAULT_IG_URL = 'https://www.instagram.com/norah.western_collection';
+  const LOCK_15_MIN = 15 * 60 * 1000;      // after 3 failed attempts
+  const LOCK_24_HOURS = 24 * 60 * 60 * 1000; // after 6 failed attempts
+  const IDLE_MS = 10 * 60 * 1000;          // auto-lock after 10 minutes of inactivity
+  const MAX_DIM = 1600;                    // px, longest side after processing (high-DPI sharpness)
   const MAX_UPLOAD_BYTES = 12 * 1024 * 1024;
   const MAX_LOGO_BYTES = 1024 * 1024;
-  const MAX_DOC_BYTES = 900000;         // Firestore documents are limited to 1 MiB
+  const MAX_DOC_BYTES = 900000;            // Firestore documents are limited to 1 MiB
 
   /* ---------- Helpers ---------- */
   const $ = function (id) { return document.getElementById(id); };
@@ -563,6 +606,13 @@ footer { background: var(--text); color: #e9e2d6; text-align: center; padding: 4
   }
   function safeSrc(u) { return isSafeImage(u) ? u : PLACEHOLDER; }
   function isHttpsUrl(u) { return typeof u === 'string' && /^https:\/\/[^\s"'<>]+$/.test(u); }
+  function isInstagramUrl(u) {
+    return typeof u === 'string' && /^https:\/\/(www\.)?instagram\.com\/[A-Za-z0-9._]{1,30}\/?$/.test(u);
+  }
+  function igHandle(url) {
+    const m = /instagram\.com\/([A-Za-z0-9._]{1,30})/.exec(url || '');
+    return m ? '@' + m[1] : '@norah.western_collection';
+  }
   function clean(v, max) {
     return String(v == null ? '' : v).replace(/[\u0000-\u001f\u007f]/g, '').trim().slice(0, max);
   }
@@ -599,6 +649,7 @@ footer { background: var(--text); color: #e9e2d6; text-align: center; padding: 4
       },
       logo: '',
       simulator: { url: DEFAULT_SIM_URL, visible: true },
+      instagram: { url: DEFAULT_IG_URL },
       whatsapp: '919999999999',
       location: {
         address: 'Shop 12, Main Market Road, Your City',
@@ -624,6 +675,7 @@ footer { background: var(--text); color: #e9e2d6; text-align: center; padding: 4
     const brand = obj(r.brand);
     const hero = obj(r.hero);
     const sim = obj(r.simulator);
+    const ig = obj(r.instagram);
     const loc = obj(r.location);
     return {
       brand: {
@@ -640,6 +692,7 @@ footer { background: var(--text); color: #e9e2d6; text-align: center; padding: 4
         url: isHttpsUrl(sim.url) ? sim.url : DEFAULT_SIM_URL,
         visible: sim.visible !== false
       },
+      instagram: { url: isInstagramUrl(ig.url) ? ig.url : DEFAULT_IG_URL },
       whatsapp: typeof r.whatsapp === 'string' && /^\d{8,15}$/.test(r.whatsapp) ? r.whatsapp : d.whatsapp,
       location: {
         address: typeof loc.address === 'string' ? clean(loc.address, 200) : d.location.address,
@@ -678,19 +731,24 @@ footer { background: var(--text); color: #e9e2d6; text-align: center; padding: 4
   }
 
   let state = defaultState();
-  let adminAuthed = false;               // in-memory only; cleared on reload or lock
+  let adminAuthed = false;               // in-memory only; cleared on lock, idle timeout, or tab hide
   let activeFilter = 'All';
   let cardSizes = {};
   let pendingLogo = null;
   let pendingPhotos = {};                // keyed by product id, or 'new'
+  let lastActivity = Date.now();
 
   function findProduct(id) {
     return state.products.find(function (p) { return p.id === id; }) || null;
   }
 
-  /* ---------- Cloud save (admin session only) ---------- */
+  /* ---------- Cloud save (admin session only, validated) ---------- */
   async function persistState() {
     if (!adminAuthed) { toast('Admin session required.'); return false; }
+    // Validate every image before anything is written to Firestore.
+    const badImage = state.products.some(function (p) { return !isSafeImage(p.image); }) ||
+      (state.logo !== '' && !isSafeImage(state.logo));
+    if (badImage) { toast('A photo failed validation. Please upload it again.'); return false; }
     const size = JSON.stringify(state).length;
     if (size > MAX_DOC_BYTES) {
       toast('Photo data is too large for the cloud copy. Remove or shrink a photo.');
@@ -709,7 +767,7 @@ footer { background: var(--text); color: #e9e2d6; text-align: center; padding: 4
   }
 
   function requireAuth() {
-    if (adminAuthed) return true;
+    if (adminAuthed) { resetIdle(); return true; }
     toast('Admin session required.');
     return false;
   }
@@ -794,6 +852,7 @@ footer { background: var(--text); color: #e9e2d6; text-align: center; padding: 4
           ctx.putImageData(pixels, 0, 0);
           let out = canvas.toDataURL('image/webp', 0.92);
           if (out.indexOf('data:image/webp') !== 0) out = canvas.toDataURL('image/png');
+          if (!isSafeImage(out)) { reject(new Error('Processed photo failed validation.')); return; }
           resolve(out);
         } catch (err) {
           reject(err);
@@ -825,8 +884,7 @@ footer { background: var(--text); color: #e9e2d6; text-align: center; padding: 4
     $('heroEyebrow').textContent = state.hero.eyebrow;
     $('heroHeadline').textContent = state.hero.headline;
     $('heroSub').textContent = state.hero.subtitle;
-    const frame = $('simFrame');
-    frame.classList.toggle('hidden', !state.simulator.visible);
+    $('simFrame').classList.toggle('hidden', !state.simulator.visible);
     const iframe = $('simulator-iframe');
     if (iframe.getAttribute('src') !== state.simulator.url) iframe.setAttribute('src', state.simulator.url);
   }
@@ -924,6 +982,14 @@ footer { background: var(--text); color: #e9e2d6; text-align: center; padding: 4
     $('locMapLink').setAttribute('href', state.location.mapUrl);
   }
 
+  function renderInstagram() {
+    const url = state.instagram.url;
+    const label = 'Follow on Instagram (' + igHandle(url) + ')';
+    ['locIg', 'footerIg'].forEach(function (id) { $(id).setAttribute('href', url); });
+    $('locIgLabel').textContent = label;
+    $('footerIgLabel').textContent = label;
+  }
+
   function renderPublic() {
     renderBrand();
     renderHero();
@@ -931,6 +997,7 @@ footer { background: var(--text); color: #e9e2d6; text-align: center; padding: 4
     renderFilters();
     renderProducts();
     renderLocation();
+    renderInstagram();
   }
 
   /* ---------- Fullscreen toggle for the 3D simulator ---------- */
@@ -959,13 +1026,37 @@ footer { background: var(--text); color: #e9e2d6; text-align: center; padding: 4
     $('simFsBtn').textContent = fullscreenElement() ? 'Exit full screen' : 'Full screen';
   }
 
-  /* ---------- Security: PIN hashing, lockout, secret trigger ---------- */
-  async function hashPin(pin) {
-    if (!window.crypto || !window.crypto.subtle) throw new Error('no-subtle');
-    const buf = await window.crypto.subtle.digest('SHA-256', new TextEncoder().encode(pin));
-    return Array.from(new Uint8Array(buf)).map(function (b) { return b.toString(16).padStart(2, '0'); }).join('');
+  /* ---------- Security: salted PIN hashing ---------- */
+  function toHex(buffer) {
+    return Array.from(new Uint8Array(buffer)).map(function (b) { return b.toString(16).padStart(2, '0'); }).join('');
   }
 
+  async function hashPin(salt, pin) {
+    if (!window.crypto || !window.crypto.subtle) throw new Error('no-subtle');
+    const data = new TextEncoder().encode(salt + '|' + pin);
+    return toHex(await window.crypto.subtle.digest('SHA-256', data));
+  }
+
+  function randomSalt() {
+    return toHex(window.crypto.getRandomValues(new Uint8Array(16)));
+  }
+
+  function getPinRecord() {
+    try {
+      const r = JSON.parse(localStorage.getItem(PIN_KEY) || 'null');
+      if (r && /^[0-9a-f]{32}$/.test(r.salt) && /^[0-9a-f]{64}$/.test(r.hash)) return r;
+    } catch (e) { /* ignore */ }
+    return null;
+  }
+
+  async function verifyPin(pin) {
+    const rec = getPinRecord();
+    if (rec) return (await hashPin(rec.salt, pin)) === rec.hash;
+    const h = await hashPin(DEFAULT_SALT, pin);
+    return DEFAULT_PIN_HASHES.indexOf(h) !== -1;
+  }
+
+  /* ---------- Security: progressive lockout (persisted) ---------- */
   function getLock() {
     try {
       const l = JSON.parse(localStorage.getItem(LOCK_KEY) || 'null');
@@ -976,6 +1067,18 @@ footer { background: var(--text); color: #e9e2d6; text-align: center; padding: 4
   function setLock(l) {
     try { localStorage.setItem(LOCK_KEY, JSON.stringify(l)); } catch (e) { /* ignore */ }
   }
+  function lockDurationFor(fails) {
+    if (fails >= 6) return LOCK_24_HOURS;
+    if (fails >= 3) return LOCK_15_MIN;
+    return 0;
+  }
+  function formatRemaining(ms) {
+    const s = Math.ceil(ms / 1000);
+    const h = Math.floor(s / 3600);
+    const m = Math.floor((s % 3600) / 60);
+    const sec = s % 60;
+    return (h ? h + 'h ' : '') + (m ? m + 'm ' : '') + sec + 's';
+  }
 
   let lockTimer = null;
   function renderLockState() {
@@ -985,7 +1088,7 @@ footer { background: var(--text); color: #e9e2d6; text-align: center; padding: 4
     if (remaining > 0) {
       input.disabled = true;
       btn.disabled = true;
-      $('loginMsg').textContent = 'Too many attempts. Try again in ' + Math.ceil(remaining / 1000) + ' seconds.';
+      $('loginMsg').textContent = 'Too many failed attempts. Try again in ' + formatRemaining(remaining) + '.';
       if (!lockTimer) lockTimer = setInterval(renderLockState, 1000);
     } else {
       input.disabled = false;
@@ -1003,32 +1106,59 @@ footer { background: var(--text); color: #e9e2d6; text-align: center; padding: 4
     if (lock.until - Date.now() > 0) { renderLockState(); return; }
     const pin = val('pinInput').trim();
     if (!/^.{4,20}$/.test(pin)) { $('loginMsg').textContent = 'Enter your PIN (4 to 20 characters).'; return; }
-    let hash;
+    let valid = false;
     try {
-      hash = await hashPin(pin);
+      valid = await verifyPin(pin);
     } catch (e) {
       $('loginMsg').textContent = 'This browser cannot verify PINs. Open the site over HTTPS or localhost.';
       return;
     }
     $('pinInput').value = '';
-    const custom = localStorage.getItem(PIN_KEY);
-    const valid = custom ? hash === custom : DEFAULT_PIN_HASHES.indexOf(hash) !== -1;
     if (valid) {
       setLock({ fails: 0, until: 0 });
       adminAuthed = true;
+      resetIdle();
       $('loginMsg').textContent = '';
       showAdminContent();
       return;
     }
     const fails = lock.fails + 1;
-    if (fails >= MAX_FAILS) {
-      setLock({ fails: 0, until: Date.now() + LOCK_MS });
+    const duration = lockDurationFor(fails);
+    setLock({ fails: fails, until: duration ? Date.now() + duration : 0 });
+    if (duration) {
       renderLockState();
     } else {
-      setLock({ fails: fails, until: 0 });
-      $('loginMsg').textContent = 'Incorrect PIN. ' + (MAX_FAILS - fails) + ' attempt(s) left.';
+      const left = 3 - fails;
+      $('loginMsg').textContent = 'Incorrect PIN. ' + left + ' attempt(s) before a 15-minute lock.';
     }
   }
+
+  /* ---------- Idle timeout and tab-hidden auto-lock ---------- */
+  function resetIdle() { lastActivity = Date.now(); }
+
+  function lockAdmin(reason) {
+    if (!adminAuthed) return;
+    adminAuthed = false;
+    pendingLogo = null;
+    pendingPhotos = {};
+    showLogin();
+    toast(reason);
+  }
+
+  setInterval(function () {
+    if (adminAuthed && Date.now() - lastActivity > IDLE_MS) {
+      lockAdmin('Admin locked after 10 minutes of inactivity.');
+    }
+  }, 15000);
+
+  ['pointerdown', 'keydown', 'input', 'scroll', 'touchstart'].forEach(function (evt) {
+    document.addEventListener(evt, function () { if (adminAuthed) resetIdle(); }, { passive: true });
+  });
+
+  document.addEventListener('visibilitychange', function () {
+    if (document.hidden) lockAdmin('Admin locked because the tab was hidden.');
+  });
+  window.addEventListener('pagehide', function () { lockAdmin('Admin locked.'); });
 
   let taps = 0;
   let tapTimer = null;
@@ -1064,11 +1194,7 @@ footer { background: var(--text); color: #e9e2d6; text-align: center; padding: 4
     renderAllEditors();
   }
   function logoutAdmin() {
-    adminAuthed = false;
-    pendingLogo = null;
-    pendingPhotos = {};
-    showLogin();
-    toast('Admin session locked.');
+    lockAdmin('Admin session locked.');
   }
 
   function switchTab(name) {
@@ -1293,6 +1419,7 @@ footer { background: var(--text); color: #e9e2d6; text-align: center; padding: 4
     $('st-phone').value = state.location.phone;
     $('st-wa').value = state.whatsapp;
     $('st-map').value = state.location.mapUrl;
+    $('st-ig').value = state.instagram.url;
     const logo = $('logoPreview');
     if (state.logo) { logo.src = state.logo; logo.classList.remove('hidden'); }
     else { logo.removeAttribute('src'); logo.classList.add('hidden'); }
@@ -1310,7 +1437,9 @@ footer { background: var(--text); color: #e9e2d6; text-align: center; padding: 4
     if (file.size > MAX_LOGO_BYTES) { input.value = ''; toast('Logo must be under 1 MB.'); return; }
     const reader = new FileReader();
     reader.onload = function () {
-      pendingLogo = String(reader.result);
+      const data = String(reader.result);
+      if (!isSafeImage(data)) { input.value = ''; toast('That logo could not be validated.'); return; }
+      pendingLogo = data;
       const img = $('logoPreview');
       img.src = pendingLogo;
       img.classList.remove('hidden');
@@ -1323,7 +1452,9 @@ footer { background: var(--text); color: #e9e2d6; text-align: center; padding: 4
     if (!requireAuth()) return;
     const map = clean(val('st-map'), 400);
     const wa = val('st-wa').replace(/\D/g, '');
+    const ig = clean(val('st-ig'), 200);
     if (!isHttpsUrl(map)) { toast('The Google Maps URL must start with https://'); return; }
+    if (!isInstagramUrl(ig)) { toast('The Instagram URL must look like https://www.instagram.com/yourname'); return; }
     if (wa.length < 8 || wa.length > 15) { toast('WhatsApp number needs 8 to 15 digits.'); return; }
     const title = clean(val('st-title'), 30);
     if (!title) { toast('The brand title cannot be empty.'); return; }
@@ -1342,6 +1473,7 @@ footer { background: var(--text); color: #e9e2d6; text-align: center; padding: 4
       phone: clean(val('st-phone'), 30),
       mapUrl: map
     };
+    state.instagram = { url: ig };
     state.whatsapp = wa;
     if (pendingLogo) { state.logo = pendingLogo; pendingLogo = null; }
     await persistState();
@@ -1359,15 +1491,18 @@ footer { background: var(--text); color: #e9e2d6; text-align: center; padding: 4
     renderStoreForm();
   }
 
+  function randomSaltHex() { return randomSalt(); }
+
   async function setCustomPin() {
     if (!requireAuth()) return;
-    const a = val('pinNew');
-    const b = val('pinConfirm');
+    const a = val('pinNew').trim();
+    const b = val('pinConfirm').trim();
     if (!/^.{4,20}$/.test(a)) { toast('PIN must be 4 to 20 characters.'); return; }
     if (a !== b) { toast('The PINs do not match.'); return; }
     try {
-      const hash = await hashPin(a);
-      localStorage.setItem(PIN_KEY, hash);
+      const salt = randomSaltHex();
+      const hash = await hashPin(salt, a);
+      localStorage.setItem(PIN_KEY, JSON.stringify({ salt: salt, hash: hash, updated: Date.now() }));
       $('pinNew').value = '';
       $('pinConfirm').value = '';
       toast('Custom PIN saved. The default PINs are now disabled.');
@@ -1408,7 +1543,6 @@ footer { background: var(--text); color: #e9e2d6; text-align: center; padding: 4
     document.addEventListener('webkitfullscreenchange', onFullscreenChange);
   }
 
-  // Expose handlers used by inline attributes
   // Module scripts keep functions private, so every function called from an inline
   // onclick / onchange / onkeydown attribute must be attached to window explicitly.
   window.handleSecretTrigger = handleSecretTrigger;
