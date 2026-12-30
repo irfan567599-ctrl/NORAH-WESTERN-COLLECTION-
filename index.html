@@ -216,9 +216,40 @@ section { padding: 64px 0; }
 footer { background: var(--text); color: #e9e2d6; text-align: center; padding: 40px 20px 36px; }
 .footer-brand { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 22px; letter-spacing: 0.3em; text-transform: uppercase; }
 .footer-copy { font-size: 11px; color: #a79e91; margin-top: 10px; letter-spacing: 0.06em; }
-.footer-credit { font-family: 'Cormorant Garamond', Georgia, serif; font-style: italic; font-size: 13px; color: var(--gold-light); margin-top: 8px; letter-spacing: 0.04em; }
+.policy-nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 22px; margin: 22px auto 0; max-width: 860px; }
+.policy-link {
+  background: none; border: none; padding: 4px 2px; cursor: pointer; color: var(--gold-light);
+  font-size: 12px; letter-spacing: 0.06em; border-bottom: 1px solid transparent;
+  transition: color 0.2s ease, border-color 0.2s ease;
+}
+.policy-link:hover, .policy-link:focus-visible { color: #ffffff; border-bottom-color: var(--gold-light); }
+.footer-credit { font-family: 'Cormorant Garamond', Georgia, serif; font-style: italic; font-size: 13px; color: var(--gold-light); margin-top: 18px; letter-spacing: 0.04em; }
 .footer-mail { color: inherit; text-decoration: none; border-bottom: 1px solid rgba(214, 195, 163, 0.4); transition: border-color 0.2s ease; }
 .footer-mail:hover, .footer-mail:focus-visible { border-bottom-color: var(--gold-light); }
+
+/* ---------- Policy modal ---------- */
+.policy-modal {
+  position: fixed; inset: 0; z-index: 180;
+  background: rgba(24, 22, 21, 0.55);
+  display: flex; align-items: center; justify-content: center; padding: 20px;
+}
+.policy-sheet {
+  background: #ffffff; width: 100%; max-width: 760px; max-height: 88vh;
+  border-radius: 18px; border: 1px solid var(--border);
+  display: flex; flex-direction: column; box-shadow: 0 30px 60px rgba(0, 0, 0, 0.25);
+}
+.policy-head {
+  display: flex; align-items: flex-start; justify-content: space-between; gap: 16px;
+  padding: 22px 26px 16px; border-bottom: 1px solid var(--border);
+}
+.policy-title { font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 500; font-size: 30px; line-height: 1.15; margin-top: 6px; }
+.policy-body { padding: 22px 26px 30px; overflow-y: auto; font-size: 14px; line-height: 1.8; color: var(--text); }
+.policy-body h3 { font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 600; font-size: 19px; margin: 20px 0 6px; }
+.policy-body p { margin: 0 0 10px; }
+.policy-body ul { margin: 0 0 12px 20px; }
+.policy-body li { margin-bottom: 6px; }
+.policy-body .policy-meta { font-size: 12px; color: var(--muted); margin-bottom: 14px; }
+.policy-body a { color: var(--gold); }
 
 /* ---------- Admin panel ---------- */
 .admin-panel { position: fixed; inset: 0; z-index: 150; background: var(--cream); overflow-y: auto; -webkit-overflow-scrolling: touch; }
@@ -373,8 +404,29 @@ footer { background: var(--text); color: #e9e2d6; text-align: center; padding: 4
     <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.3" cy="6.7" r="0.9" fill="currentColor" stroke="none"/></svg>
     <span id="footerIgLabel">Follow on Instagram (@norah.western_collection)</span>
   </a>
+  <nav class="policy-nav" aria-label="Policies">
+    <button class="policy-link" type="button" onclick="openPolicy('privacy')">Privacy Policy</button>
+    <button class="policy-link" type="button" onclick="openPolicy('terms')">Terms &amp; Conditions</button>
+    <button class="policy-link" type="button" onclick="openPolicy('refund')">Refund &amp; Cancellation Policy</button>
+    <button class="policy-link" type="button" onclick="openPolicy('shipping')">Shipping &amp; Delivery Policy</button>
+    <button class="policy-link" type="button" onclick="openPolicy('contact')">Contact &amp; Grievance Officer</button>
+  </nav>
   <div class="footer-credit">Designed &amp; Developed by Muhammed Irfan &bull; <a class="footer-mail" href="mailto:irfan567599@gmail.com">irfan567599@gmail.com</a></div>
 </footer>
+
+<!-- ================= POLICY MODAL ================= -->
+<div class="policy-modal hidden" id="policyModal" role="dialog" aria-modal="true" aria-labelledby="policyTitle">
+  <div class="policy-sheet">
+    <div class="policy-head">
+      <div>
+        <div class="eyebrow-gold">Policies</div>
+        <h2 class="policy-title" id="policyTitle"></h2>
+      </div>
+      <button class="admin-close" id="policyClose" type="button" onclick="closePolicy()" aria-label="Close policy">&times;</button>
+    </div>
+    <div class="policy-body" id="policyBody"></div>
+  </div>
+</div>
 
 <!-- ================= ADMIN PANEL ================= -->
 <div class="admin-panel hidden" id="admin-panel" role="dialog" aria-modal="true" aria-label="Owner console">
@@ -486,6 +538,7 @@ footer { background: var(--text); color: #e9e2d6; text-align: center; padding: 4
 
         <div class="section-box">
           <h4>Store Location &amp; WhatsApp</h4>
+          <p class="note">The store address shown here is also printed in the policy pages. Use the full address including Kerala, India.</p>
           <label class="field-label" for="st-address">Store Address</label>
           <input class="field" id="st-address" maxlength="200">
           <div class="two-col">
@@ -502,6 +555,23 @@ footer { background: var(--text); color: #e9e2d6; text-align: center; padding: 4
               <input class="field" id="st-map" maxlength="400">
             </div>
           </div>
+        </div>
+
+        <div class="section-box">
+          <h4>Legal &amp; Grievance Officer</h4>
+          <p class="note">These details appear in the Privacy, Terms, Refund, Shipping and Contact policy pages. Enter your registered business name and the grievance officer's name before submitting payment gateway KYC.</p>
+          <div class="two-col">
+            <div>
+              <label class="field-label" for="st-entity">Legal Business Name</label>
+              <input class="field" id="st-entity" maxlength="80">
+            </div>
+            <div>
+              <label class="field-label" for="st-officer">Grievance Officer Name &amp; Designation</label>
+              <input class="field" id="st-officer" maxlength="80">
+            </div>
+          </div>
+          <label class="field-label" for="st-email">Contact &amp; Grievance Email</label>
+          <input class="field" id="st-email" maxlength="120" type="email">
         </div>
 
         <div class="section-box">
@@ -561,7 +631,7 @@ footer { background: var(--text); color: #e9e2d6; text-align: center; padding: 4
   const STATE_REF = doc(db, 'boutique', 'mainState');
 
   /* ---------- Constants ---------- */
-  const CACHE_KEY = 'norah_cache_v3';
+  const CACHE_KEY = 'norah_cache_v4';
   const LOCK_KEY = 'norah_lock_v3';
   const PIN_KEY = 'norah_pin_rec_v3';
   // Salted SHA-256 hashes of the two default owner PINs, computed as SHA-256(salt + "|" + pin).
@@ -573,13 +643,14 @@ footer { background: var(--text); color: #e9e2d6; text-align: center; padding: 4
   ];
   const DEFAULT_SIM_URL = 'https://3d-simulator-norahs.vercel.app';
   const DEFAULT_IG_URL = 'https://www.instagram.com/norah.western_collection';
-  const LOCK_15_MIN = 15 * 60 * 1000;      // after 3 failed attempts
+  const DEFAULT_EMAIL = 'irfan567599@gmail.com';
+  const LOCK_15_MIN = 15 * 60 * 1000;        // after 3 failed attempts
   const LOCK_24_HOURS = 24 * 60 * 60 * 1000; // after 6 failed attempts
-  const IDLE_MS = 10 * 60 * 1000;          // auto-lock after 10 minutes of inactivity
-  const MAX_DIM = 1600;                    // px, longest side after processing (high-DPI sharpness)
+  const IDLE_MS = 10 * 60 * 1000;            // auto-lock after 10 minutes of inactivity
+  const MAX_DIM = 1600;                      // px, longest side after processing (high-DPI sharpness)
   const MAX_UPLOAD_BYTES = 12 * 1024 * 1024;
   const MAX_LOGO_BYTES = 1024 * 1024;
-  const MAX_DOC_BYTES = 900000;            // Firestore documents are limited to 1 MiB
+  const MAX_DOC_BYTES = 900000;              // Firestore documents are limited to 1 MiB
 
   /* ---------- Helpers ---------- */
   const $ = function (id) { return document.getElementById(id); };
@@ -608,6 +679,9 @@ footer { background: var(--text); color: #e9e2d6; text-align: center; padding: 4
   function isHttpsUrl(u) { return typeof u === 'string' && /^https:\/\/[^\s"'<>]+$/.test(u); }
   function isInstagramUrl(u) {
     return typeof u === 'string' && /^https:\/\/(www\.)?instagram\.com\/[A-Za-z0-9._]{1,30}\/?$/.test(u);
+  }
+  function isEmail(u) {
+    return typeof u === 'string' && u.length <= 120 && /^[^\s@"'<>]+@[^\s@"'<>]+\.[^\s@"'<>]+$/.test(u);
   }
   function igHandle(url) {
     const m = /instagram\.com\/([A-Za-z0-9._]{1,30})/.exec(url || '');
@@ -650,9 +724,14 @@ footer { background: var(--text); color: #e9e2d6; text-align: center; padding: 4
       logo: '',
       simulator: { url: DEFAULT_SIM_URL, visible: true },
       instagram: { url: DEFAULT_IG_URL },
+      legal: {
+        entity: 'NORAH — Western Collection',
+        officer: 'Grievance Officer, NORAH — Western Collection',
+        email: DEFAULT_EMAIL
+      },
       whatsapp: '919999999999',
       location: {
-        address: 'Shop 12, Main Market Road, Your City',
+        address: 'Shop 12, Main Market Road, Your City, Kerala, India',
         hours: 'Mon–Sat · 10:00 AM – 9:00 PM · Sun · 11:00 AM – 7:00 PM',
         phone: '+91 99999 99999',
         mapUrl: 'https://maps.google.com/?q=NORAH+Western+Collection'
@@ -676,6 +755,7 @@ footer { background: var(--text); color: #e9e2d6; text-align: center; padding: 4
     const hero = obj(r.hero);
     const sim = obj(r.simulator);
     const ig = obj(r.instagram);
+    const lg = obj(r.legal);
     const loc = obj(r.location);
     return {
       brand: {
@@ -693,6 +773,11 @@ footer { background: var(--text); color: #e9e2d6; text-align: center; padding: 4
         visible: sim.visible !== false
       },
       instagram: { url: isInstagramUrl(ig.url) ? ig.url : DEFAULT_IG_URL },
+      legal: {
+        entity: typeof lg.entity === 'string' ? clean(lg.entity, 80) || d.legal.entity : d.legal.entity,
+        officer: typeof lg.officer === 'string' ? clean(lg.officer, 80) || d.legal.officer : d.legal.officer,
+        email: isEmail(lg.email) ? lg.email : DEFAULT_EMAIL
+      },
       whatsapp: typeof r.whatsapp === 'string' && /^\d{8,15}$/.test(r.whatsapp) ? r.whatsapp : d.whatsapp,
       location: {
         address: typeof loc.address === 'string' ? clean(loc.address, 200) : d.location.address,
@@ -745,7 +830,6 @@ footer { background: var(--text); color: #e9e2d6; text-align: center; padding: 4
   /* ---------- Cloud save (admin session only, validated) ---------- */
   async function persistState() {
     if (!adminAuthed) { toast('Admin session required.'); return false; }
-    // Validate every image before anything is written to Firestore.
     const badImage = state.products.some(function (p) { return !isSafeImage(p.image); }) ||
       (state.logo !== '' && !isSafeImage(state.logo));
     if (badImage) { toast('A photo failed validation. Please upload it again.'); return false; }
@@ -998,6 +1082,168 @@ footer { background: var(--text); color: #e9e2d6; text-align: center; padding: 4
     renderProducts();
     renderLocation();
     renderInstagram();
+  }
+
+  /* ---------- Policy pages (generated from the owner's legal details) ---------- */
+  function policyDocs() {
+    const e = escapeHtml;
+    const L = state.legal;
+    const loc = state.location;
+    const entity = e(L.entity);
+    const officer = e(L.officer);
+    const address = e(loc.address);
+    const phone = e(loc.phone);
+    const wa = e('+' + state.whatsapp);
+    const hours = e(loc.hours);
+    const mailLink = '<a href="mailto:' + e(L.email) + '">' + e(L.email) + '</a>';
+    const updated = e(new Date().toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric' }));
+    const h = function (t) { return '<h3>' + e(t) + '</h3>'; };
+    const p = function (t) { return '<p>' + e(t) + '</p>'; };
+    const pHtml = function (t) { return '<p>' + t + '</p>'; };
+    const ul = function (items) { return '<ul>' + items.map(function (i) { return '<li>' + e(i) + '</li>'; }).join('') + '</ul>'; };
+    const meta = '<p class="policy-meta">Last updated: ' + updated + '</p>';
+    const seller = entity + ' (“NORAH”, “we”, “us”) operates the website norahwesterncollection.com and our boutique at ' + address + '.';
+
+    return {
+      privacy: {
+        title: 'Privacy Policy',
+        html: meta +
+          h('1. Who we are') +
+          pHtml(seller + ' This policy explains how we collect, use and protect your personal information.') +
+          h('2. Information we collect') +
+          p('When you contact us or place an order through WhatsApp, we receive your name, mobile number, delivery address, the items you choose and any messages you send us. When you visit the website, basic technical information such as browser type and approximate device details may be processed by our hosting and database providers.') +
+          p('We do not collect or store your debit card, credit card, net banking or UPI credentials on this website. Any online payment is handled by a licensed payment gateway, which processes it under its own privacy policy.') +
+          h('3. How we use your information') +
+          ul([
+            'To confirm, process, pack and deliver your orders.',
+            'To answer enquiries, send tracking details and provide customer support.',
+            'To handle exchanges, returns and refunds.',
+            'To meet our legal, tax and accounting obligations under Indian law.'
+          ]) +
+          h('4. Sharing your information') +
+          p('We share information only with courier partners to deliver your order, with payment gateways to process payments, with service providers that host our catalogue and messages, and where required by law or a competent authority. We do not sell your personal information and do not share it with advertisers.') +
+          h('5. Browser storage and cookies') +
+          p('The website keeps a local copy of the catalogue in your browser so pages load quickly, and the owner console uses your browser storage for its PIN lockout. We do not use advertising or tracking cookies.') +
+          h('6. Retention') +
+          p('Order and tax records are kept for as long as Indian law requires. Other enquiry details are kept only as long as needed to resolve your request.') +
+          h('7. Your rights') +
+          p('Under the Information Technology Act, 2000 and the Digital Personal Data Protection Act, 2023, you may ask us to confirm what personal data we hold, correct it, delete it where the law allows, or withdraw consent. Write to the grievance officer listed on our Contact & Grievance Officer page.') +
+          h('8. Security') +
+          p('We use reasonable technical and organisational measures to protect your information. No method of transmission or storage is completely secure, so please share only what is needed.') +
+          h('9. Children') +
+          p('Our products are clothing for girls and women. Orders for children must be placed by a parent or guardian, who provides the information on the child’s behalf.') +
+          h('10. Changes and contact') +
+          pHtml('We may update this policy from time to time. The date above shows when it last changed. Questions about privacy can be sent to ' + mailLink + ' or to ' + phone + ' / WhatsApp ' + wa + '.')
+      },
+
+      terms: {
+        title: 'Terms & Conditions',
+        html: meta +
+          h('1. Acceptance') +
+          pHtml('By using norahwesterncollection.com or placing an order with ' + entity + ', you agree to these terms. If you do not agree, please do not use the website.') +
+          h('2. Products and pricing') +
+          p('Product photographs are illustrative. Colours may appear slightly different on different screens. All prices are shown in Indian Rupees (₹). Prices include applicable taxes unless stated otherwise. We may change prices and product details without notice, but an order is charged at the price confirmed when we accept it.') +
+          h('3. Size guidance') +
+          p('Please check the size you select against the measurements on the product or ask us on WhatsApp before ordering. Items marked Free Size fit a range of sizes as described on the product.') +
+          h('4. Placing and accepting orders') +
+          p('Selecting "Order on WhatsApp" opens a message with your order details. An order is accepted only when we confirm it in writing on WhatsApp, and subject to stock availability. If an item cannot be supplied, we will tell you and refund any amount you have paid for it.') +
+          h('5. Payment') +
+          p('Payment instructions are confirmed with you before dispatch. We will only accept payments through methods we have confirmed in writing.') +
+          h('6. Intellectual property') +
+          p('All text, photographs, designs, logos and layout on this website belong to ' + entity + ' or its licensors. You may view and share pages for personal use, but may not copy, reproduce or commercially use them without written permission.') +
+          h('7. Third-party services') +
+          p('The website links to third-party services, including Instagram, Google Maps, WhatsApp and a 3D virtual boutique provided by another company. We are not responsible for their content, availability or privacy practices.') +
+          h('8. Limitation of liability') +
+          p('To the extent permitted by law, our liability for any claim relating to a purchase is limited to the price you paid for the item concerned. We are not liable for indirect or consequential loss. Nothing in these terms limits any right you have under the Consumer Protection Act, 2019.') +
+          h('9. Governing law and jurisdiction') +
+          p('These terms are governed by the laws of India. The courts in Kerala, India will have jurisdiction over any dispute arising from them, subject to any mandatory consumer rights that apply to you.') +
+          h('10. Contact') +
+          pHtml('Questions about these terms: ' + mailLink + ' or ' + phone + ' / WhatsApp ' + wa + '.')
+      },
+
+      refund: {
+        title: 'Refund & Cancellation Policy',
+        html: meta +
+          h('1. Seven-day exchange and return window') +
+          p('You may request an exchange or return within 7 days of the delivery date. Please contact us on WhatsApp within that window with your order number and a photograph of the item.') +
+          h('2. Conditions for exchange or return') +
+          ul([
+            'The item must be unworn, unwashed and unaltered.',
+            'Original tags, labels and packaging must be intact.',
+            'The item must not have been customised or marked as final sale.',
+            'Undergarments, swimwear and items marked final sale are not eligible unless faulty.'
+          ]) +
+          h('3. Exchanges for size') +
+          p('A size exchange is subject to availability. If the size you need is not in stock, we will offer a refund instead.') +
+          h('4. Damaged, defective or wrong items') +
+          p('If your item arrives damaged, defective or is not what you ordered, tell us within 48 hours of delivery with clear photographs or an unboxing video. We will arrange a replacement or a full refund at no cost to you, including return shipping.') +
+          h('5. Refund method and timeline') +
+          p('Approved refunds are paid to your original payment method within 7 to 10 business days after we receive and inspect the returned item. Your bank or payment provider may take an additional 5 to 7 business days to show the credit. Payment gateway charges, where applicable, follow the gateway’s own policy.') +
+          h('6. Cancellation') +
+          p('You may cancel an order for a full refund before it is dispatched by messaging us on WhatsApp. Once an order has been dispatched it cannot be cancelled, but you may return it under the terms above.') +
+          h('7. Return shipping') +
+          p('Return shipping is paid by the customer for exchanges or returns that are not caused by our error. For damaged, defective or wrongly supplied items, we cover return shipping.') +
+          h('8. Contact') +
+          pHtml('For exchanges, returns or refunds, message us on WhatsApp ' + wa + ' or email ' + mailLink + '.')
+      },
+
+      shipping: {
+        title: 'Shipping & Delivery Policy',
+        html: meta +
+          h('1. Where we deliver') +
+          p('We deliver across India through trusted courier partners. We ship from our store in Kerala, India.') +
+          h('2. Dispatch time') +
+          p('Orders are dispatched within 1 to 2 business days after we confirm your order on WhatsApp and any payment arrangement is completed. Business days exclude Sundays and public holidays.') +
+          h('3. Delivery timeline') +
+          p('Delivery usually takes 3 to 7 business days from dispatch, depending on your location. Deliveries to remote or difficult-to-reach areas may take longer. Delivery times are estimates, not guarantees.') +
+          h('4. Shipping charges') +
+          p('Any shipping charge is shown to you before you confirm your order.') +
+          h('5. Tracking') +
+          p('Once dispatched, we will send you the courier name and tracking number on WhatsApp.') +
+          h('6. Delivery address') +
+          p('Please provide a complete and accurate delivery address with a contact number. If a parcel is returned because the address was incomplete or the recipient was unavailable, re-delivery charges may apply.') +
+          h('7. Delays') +
+          p('We are not responsible for delays caused by courier partners, weather, strikes, public holidays, government orders or other events outside our control. We will keep you informed if a delay is expected.') +
+          h('8. Contact') +
+          pHtml('Shipping questions: WhatsApp ' + wa + ' or ' + phone + ', ' + mailLink + '. Store hours: ' + hours + '.')
+      },
+
+      contact: {
+        title: 'Contact & Grievance Officer',
+        html: meta +
+          h('1. Business details') +
+          pHtml('<strong>' + entity + '</strong><br>' + address) +
+          h('2. Contact us') +
+          pHtml('Phone: ' + phone + '<br>WhatsApp: ' + wa + '<br>Email: ' + mailLink + '<br>Store hours: ' + hours) +
+          h('3. Grievance Officer') +
+          pHtml('<strong>' + officer + '</strong><br>Email: ' + mailLink + '<br>WhatsApp: ' + wa) +
+          h('4. How we handle complaints') +
+          p('In line with the Consumer Protection (E-Commerce) Rules, 2020, we will acknowledge your complaint within 48 hours of receiving it and aim to resolve it within one month. Please include your name, order number and a clear description of the issue.') +
+          h('5. Data protection concerns') +
+          p('You may raise privacy or personal data concerns with the same Grievance Officer, who will respond in line with applicable law.') +
+          h('6. Consumer helpline') +
+          p('You can also contact the National Consumer Helpline at 1915 or through the INGRAM portal (consumerhelpline.gov.in) for consumer complaints in India.')
+      }
+    };
+  }
+
+  let policyLastFocus = null;
+  function openPolicy(key) {
+    const docs = policyDocs();
+    const d = docs[key];
+    if (!d) return;
+    policyLastFocus = document.activeElement;
+    $('policyTitle').textContent = d.title;
+    $('policyBody').innerHTML = d.html;
+    $('policyBody').scrollTop = 0;
+    $('policyModal').classList.remove('hidden');
+    document.body.style.overflow = 'hidden';
+    $('policyClose').focus();
+  }
+  function closePolicy() {
+    $('policyModal').classList.add('hidden');
+    if ($('admin-panel').classList.contains('hidden')) document.body.style.overflow = '';
+    if (policyLastFocus && policyLastFocus.focus) policyLastFocus.focus();
   }
 
   /* ---------- Fullscreen toggle for the 3D simulator ---------- */
@@ -1419,6 +1665,9 @@ footer { background: var(--text); color: #e9e2d6; text-align: center; padding: 4
     $('st-phone').value = state.location.phone;
     $('st-wa').value = state.whatsapp;
     $('st-map').value = state.location.mapUrl;
+    $('st-entity').value = state.legal.entity;
+    $('st-officer').value = state.legal.officer;
+    $('st-email').value = state.legal.email;
     $('st-ig').value = state.instagram.url;
     const logo = $('logoPreview');
     if (state.logo) { logo.src = state.logo; logo.classList.remove('hidden'); }
@@ -1453,13 +1702,18 @@ footer { background: var(--text); color: #e9e2d6; text-align: center; padding: 4
     const map = clean(val('st-map'), 400);
     const wa = val('st-wa').replace(/\D/g, '');
     const ig = clean(val('st-ig'), 200);
+    const email = clean(val('st-email'), 120);
     if (!isHttpsUrl(map)) { toast('The Google Maps URL must start with https://'); return; }
     if (!isInstagramUrl(ig)) { toast('The Instagram URL must look like https://www.instagram.com/yourname'); return; }
+    if (!isEmail(email)) { toast('Enter a valid contact email address.'); return; }
     if (wa.length < 8 || wa.length > 15) { toast('WhatsApp number needs 8 to 15 digits.'); return; }
     const title = clean(val('st-title'), 30);
     if (!title) { toast('The brand title cannot be empty.'); return; }
     const headline = clean(val('st-headline'), 120);
     if (!headline) { toast('The hero headline cannot be empty.'); return; }
+    const entity = clean(val('st-entity'), 80);
+    const officer = clean(val('st-officer'), 80);
+    if (!entity || !officer) { toast('Legal business name and grievance officer are required.'); return; }
 
     state.brand = { title: title, subtitle: clean(val('st-sub'), 40) };
     state.hero = {
@@ -1473,6 +1727,7 @@ footer { background: var(--text); color: #e9e2d6; text-align: center; padding: 4
       phone: clean(val('st-phone'), 30),
       mapUrl: map
     };
+    state.legal = { entity: entity, officer: officer, email: email };
     state.instagram = { url: ig };
     state.whatsapp = wa;
     if (pendingLogo) { state.logo = pendingLogo; pendingLogo = null; }
@@ -1491,8 +1746,6 @@ footer { background: var(--text); color: #e9e2d6; text-align: center; padding: 4
     renderStoreForm();
   }
 
-  function randomSaltHex() { return randomSalt(); }
-
   async function setCustomPin() {
     if (!requireAuth()) return;
     const a = val('pinNew').trim();
@@ -1500,7 +1753,7 @@ footer { background: var(--text); color: #e9e2d6; text-align: center; padding: 4
     if (!/^.{4,20}$/.test(a)) { toast('PIN must be 4 to 20 characters.'); return; }
     if (a !== b) { toast('The PINs do not match.'); return; }
     try {
-      const salt = randomSaltHex();
+      const salt = randomSalt();
       const hash = await hashPin(salt, a);
       localStorage.setItem(PIN_KEY, JSON.stringify({ salt: salt, hash: hash, updated: Date.now() }));
       $('pinNew').value = '';
@@ -1536,8 +1789,11 @@ footer { background: var(--text); color: #e9e2d6; text-align: center; padding: 4
     });
 
     $('pinInput').addEventListener('keydown', function (e) { if (e.key === 'Enter') submitPin(); });
+    $('policyModal').addEventListener('click', function (e) { if (e.target === this) closePolicy(); });
     document.addEventListener('keydown', function (e) {
-      if (e.key === 'Escape' && !$('admin-panel').classList.contains('hidden')) closeAdmin();
+      if (e.key !== 'Escape') return;
+      if (!$('policyModal').classList.contains('hidden')) { closePolicy(); return; }
+      if (!$('admin-panel').classList.contains('hidden')) closeAdmin();
     });
     document.addEventListener('fullscreenchange', onFullscreenChange);
     document.addEventListener('webkitfullscreenchange', onFullscreenChange);
@@ -1569,6 +1825,8 @@ footer { background: var(--text); color: #e9e2d6; text-align: center; padding: 4
   window.removeLogo = removeLogo;
   window.setCustomPin = setCustomPin;
   window.resetPin = resetPin;
+  window.openPolicy = openPolicy;
+  window.closePolicy = closePolicy;
 
   init();
 </script>
