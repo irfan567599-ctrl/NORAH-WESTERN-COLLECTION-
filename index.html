@@ -52,7 +52,7 @@ header {
   text-align: center;
 }
 .brand-trigger { display: inline-flex; flex-direction: column; align-items: center; cursor: pointer; user-select: none; }
-.logo-img { height: 42px; width: auto; object-fit: contain; margin-bottom: 6px; }
+.logo-img { height: 54px; width: auto; object-fit: contain; margin-bottom: 8px; }
 .brand-main {
   font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 600;
   font-size: 28px; letter-spacing: 0.34em; text-transform: uppercase;
@@ -186,31 +186,39 @@ section { padding: 64px 0; }
 .loc-card { background: #ffffff; border: 1px solid var(--border); border-radius: 16px; padding: 24px 20px; text-align: center; }
 .loc-label { font-size: 10px; font-weight: 600; letter-spacing: 0.25em; text-transform: uppercase; color: var(--gold); margin-bottom: 8px; }
 .loc-value { font-size: 14px; line-height: 1.6; }
-.loc-link-wrap { text-align: center; }
-.loc-link {
-  display: inline-block; margin-top: 28px; padding: 13px 26px; border-radius: 999px;
-  background: var(--text); color: #ffffff; text-decoration: none; font-size: 12px; font-weight: 600;
-  letter-spacing: 0.12em; text-transform: uppercase;
-}
-.ig-wrap { text-align: center; margin-top: 16px; }
+.loc-logo { height: 54px; width: auto; object-fit: contain; margin: 0 auto 18px; }
 
-/* Instagram button */
-.ig-btn {
-  display: inline-flex; align-items: center; gap: 10px; padding: 12px 22px; border-radius: 999px;
-  border: 1px solid var(--gold); color: var(--text); background: #ffffff; text-decoration: none;
-  font-family: 'Cormorant Garamond', Georgia, serif; font-size: 17px; font-weight: 600; letter-spacing: 0.04em;
+/* Editorial action buttons (location) */
+.lux-actions {
+  display: flex; flex-wrap: wrap; justify-content: center; align-items: stretch; gap: 16px; margin-top: 36px;
+}
+.lux-btn {
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px;
+  max-width: 320px; width: 100%; padding: 14px 28px; border-radius: 4px;
+  font-size: 11px; letter-spacing: 2px; text-transform: uppercase; font-weight: 600;
+  text-decoration: none; cursor: pointer;
   transition: background 0.25s ease, color 0.25s ease, border-color 0.25s ease;
 }
-.ig-btn svg { width: 18px; height: 18px; flex: 0 0 auto; color: var(--gold); transition: color 0.25s ease; }
-.ig-btn:hover, .ig-btn:focus-visible { background: var(--text); color: #ffffff; border-color: var(--text); }
-.ig-btn:hover svg, .ig-btn:focus-visible svg { color: var(--gold-light); }
-.ig-btn-footer {
-  margin-top: 18px; padding: 9px 18px; font-size: 15px; color: var(--gold-light);
-  border-color: rgba(214, 195, 163, 0.45); background: transparent;
+.lux-btn-solid { background: #181615; color: #ffffff; border: 1px solid #181615; }
+.lux-btn-solid:hover, .lux-btn-solid:focus-visible { background: #ffffff; color: #181615; }
+.lux-btn-gold { background: #ffffff; color: #181615; border: 1px solid #a68246; }
+.lux-btn-gold svg { width: 20px; height: 20px; color: #a68246; transition: color 0.25s ease; }
+.lux-btn-gold:hover, .lux-btn-gold:focus-visible { background: #a68246; color: #ffffff; }
+.lux-btn-gold:hover svg, .lux-btn-gold:focus-visible svg { color: #ffffff; }
+.lux-sub {
+  font-size: 10px; font-weight: 500; letter-spacing: 1px; text-transform: none; color: #6b655e;
+  transition: color 0.25s ease;
 }
-.ig-btn-footer svg { color: var(--gold-light); }
-.ig-btn-footer:hover, .ig-btn-footer:focus-visible { background: var(--gold-light); color: var(--text); border-color: var(--gold-light); }
-.ig-btn-footer:hover svg, .ig-btn-footer:focus-visible svg { color: var(--text); }
+.lux-btn-gold:hover .lux-sub, .lux-btn-gold:focus-visible .lux-sub { color: #f4efe6; }
+
+/* Footer social row */
+.footer-social {
+  display: inline-flex; align-items: center; gap: 12px; margin-top: 18px;
+  font-size: 11px; font-weight: 600; letter-spacing: 2px; text-transform: uppercase;
+  color: #f4efe6; text-decoration: none; transition: color 0.2s ease;
+}
+.footer-social:hover, .footer-social:focus-visible { color: #c9a66b; }
+.footer-dot { color: #c9a66b; }
 
 /* Footer */
 footer { background: var(--text); color: #e9e2d6; text-align: center; padding: 40px 20px 36px; }
@@ -223,9 +231,16 @@ footer { background: var(--text); color: #e9e2d6; text-align: center; padding: 4
   transition: color 0.2s ease, border-color 0.2s ease;
 }
 .policy-link:hover, .policy-link:focus-visible { color: #ffffff; border-bottom-color: var(--gold-light); }
-.footer-credit { font-family: 'Cormorant Garamond', Georgia, serif; font-style: italic; font-size: 13px; color: var(--gold-light); margin-top: 18px; letter-spacing: 0.04em; }
-.footer-mail { color: inherit; text-decoration: none; border-bottom: 1px solid rgba(214, 195, 163, 0.4); transition: border-color 0.2s ease; }
-.footer-mail:hover, .footer-mail:focus-visible { border-bottom-color: var(--gold-light); }
+.footer-divider { width: 64px; height: 1px; background: #c9a66b; margin: 28px auto 22px; opacity: 0.7; }
+.footer-credit {
+  font-size: 11px; font-weight: 600; letter-spacing: 2.5px; text-transform: uppercase; color: #f4efe6;
+}
+.footer-mail {
+  display: inline-block; margin-top: 8px; font-size: 13px; letter-spacing: 0.5px; color: #c9a66b;
+  text-decoration: none; border-bottom: 1px solid rgba(201, 166, 107, 0.35);
+  transition: color 0.2s ease, border-color 0.2s ease;
+}
+.footer-mail:hover, .footer-mail:focus-visible { color: #e3c893; border-bottom-color: #c9a66b; }
 
 /* ---------- Policy modal ---------- */
 .policy-modal {
@@ -374,6 +389,7 @@ footer { background: var(--text); color: #e9e2d6; text-align: center; padding: 4
 <section id="location">
   <div class="container">
     <div class="section-head">
+      <img id="locLogo" class="logo-img loc-logo hidden" alt="">
       <p class="eyebrow-gold">Flagship Store</p>
       <h2 class="section-title font-serif">Visit Our Boutique</h2>
     </div>
@@ -382,13 +398,12 @@ footer { background: var(--text); color: #e9e2d6; text-align: center; padding: 4
       <div class="loc-card"><div class="loc-label">Opening Hours</div><div class="loc-value" id="locHours"></div></div>
       <div class="loc-card"><div class="loc-label">Concierge Phone</div><div class="loc-value" id="locPhone"></div></div>
     </div>
-    <div class="loc-link-wrap">
-      <a class="loc-link" id="locMapLink" href="#" target="_blank" rel="noopener noreferrer">Open in Google Maps</a>
-    </div>
-    <div class="ig-wrap">
-      <a id="locIg" class="ig-btn" href="https://www.instagram.com/norah.western_collection" target="_blank" rel="noopener noreferrer">
+    <div class="lux-actions">
+      <a class="lux-btn lux-btn-solid" id="locMapLink" href="#" target="_blank" rel="noopener noreferrer">Open in Google Maps</a>
+      <a class="lux-btn lux-btn-gold" id="locIg" href="https://www.instagram.com/norah.western_collection" target="_blank" rel="noopener noreferrer">
         <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.3" cy="6.7" r="0.9" fill="currentColor" stroke="none"/></svg>
-        <span id="locIgLabel">Follow on Instagram (@norah.western_collection)</span>
+        <span id="locIgLabel">Follow on Instagram</span>
+        <span class="lux-sub" id="locIgHandle">@norah.western_collection</span>
       </a>
     </div>
   </div>
@@ -400,9 +415,8 @@ footer { background: var(--text); color: #e9e2d6; text-align: center; padding: 4
 <footer>
   <div class="footer-brand">NORAH — WESTERN COLLECTION</div>
   <div class="footer-copy">© 2026 All Rights Reserved.</div>
-  <a id="footerIg" class="ig-btn ig-btn-footer" href="https://www.instagram.com/norah.western_collection" target="_blank" rel="noopener noreferrer">
-    <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.3" cy="6.7" r="0.9" fill="currentColor" stroke="none"/></svg>
-    <span id="footerIgLabel">Follow on Instagram (@norah.western_collection)</span>
+  <a id="footerIg" class="footer-social" href="https://www.instagram.com/norah.western_collection" target="_blank" rel="noopener noreferrer">
+    <span>Instagram</span><span class="footer-dot" aria-hidden="true">•</span><span id="footerIgHandle">@norah.western_collection</span>
   </a>
   <nav class="policy-nav" aria-label="Policies">
     <button class="policy-link" type="button" onclick="openPolicy('privacy')">Privacy Policy</button>
@@ -411,7 +425,9 @@ footer { background: var(--text); color: #e9e2d6; text-align: center; padding: 4
     <button class="policy-link" type="button" onclick="openPolicy('shipping')">Shipping &amp; Delivery Policy</button>
     <button class="policy-link" type="button" onclick="openPolicy('contact')">Contact &amp; Grievance Officer</button>
   </nav>
-  <div class="footer-credit">Designed &amp; Developed by Muhammed Irfan &bull; <a class="footer-mail" href="mailto:irfan567599@gmail.com">irfan567599@gmail.com</a></div>
+  <div class="footer-divider" role="separator"></div>
+  <div class="footer-credit">Designed &amp; Developed by Muhammed Irfan</div>
+  <a class="footer-mail" href="mailto:irfan567599@gmail.com">irfan567599@gmail.com</a>
 </footer>
 
 <!-- ================= POLICY MODAL ================= -->
@@ -1068,10 +1084,10 @@ footer { background: var(--text); color: #e9e2d6; text-align: center; padding: 4
 
   function renderInstagram() {
     const url = state.instagram.url;
-    const label = 'Follow on Instagram (' + igHandle(url) + ')';
+    const handle = igHandle(url);
     ['locIg', 'footerIg'].forEach(function (id) { $(id).setAttribute('href', url); });
-    $('locIgLabel').textContent = label;
-    $('footerIgLabel').textContent = label;
+    $('locIgHandle').textContent = handle;
+    $('footerIgHandle').textContent = handle;
   }
 
   function renderPublic() {
@@ -1082,6 +1098,13 @@ footer { background: var(--text); color: #e9e2d6; text-align: center; padding: 4
     renderProducts();
     renderLocation();
     renderInstagram();
+    renderLocLogo();
+  }
+
+  function renderLocLogo() {
+    const img = $('locLogo');
+    if (state.logo) { img.src = state.logo; img.classList.remove('hidden'); }
+    else { img.removeAttribute('src'); img.classList.add('hidden'); }
   }
 
   /* ---------- Policy pages (generated from the owner's legal details) ---------- */
