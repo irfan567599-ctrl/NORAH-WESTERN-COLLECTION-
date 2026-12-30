@@ -52,7 +52,7 @@ header {
   text-align: center;
 }
 .brand-trigger { display: inline-flex; flex-direction: column; align-items: center; cursor: pointer; user-select: none; }
-.logo-img { height: 54px; width: auto; object-fit: contain; margin-bottom: 8px; }
+.logo-img { height: 56px; width: auto; object-fit: contain; margin-bottom: 8px; }
 .brand-main {
   font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 600;
   font-size: 28px; letter-spacing: 0.34em; text-transform: uppercase;
@@ -186,39 +186,49 @@ section { padding: 64px 0; }
 .loc-card { background: #ffffff; border: 1px solid var(--border); border-radius: 16px; padding: 24px 20px; text-align: center; }
 .loc-label { font-size: 10px; font-weight: 600; letter-spacing: 0.25em; text-transform: uppercase; color: var(--gold); margin-bottom: 8px; }
 .loc-value { font-size: 14px; line-height: 1.6; }
-.loc-logo { height: 54px; width: auto; object-fit: contain; margin: 0 auto 18px; }
+.loc-logo { height: 56px; width: auto; object-fit: contain; margin: 0 auto 18px; }
 
 /* Editorial action buttons (location) */
 .lux-actions {
   display: flex; flex-wrap: wrap; justify-content: center; align-items: stretch; gap: 16px; margin-top: 36px;
 }
 .lux-btn {
-  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px;
-  max-width: 320px; width: 100%; padding: 14px 28px; border-radius: 4px;
+  display: flex; flex-direction: row; align-items: center; justify-content: center; gap: 14px;
+  max-width: 320px; width: 100%; padding: 16px 22px; border-radius: 12px;
   font-size: 11px; letter-spacing: 2px; text-transform: uppercase; font-weight: 600;
   text-decoration: none; cursor: pointer;
   transition: background 0.25s ease, color 0.25s ease, border-color 0.25s ease;
 }
-.lux-btn-solid { background: #181615; color: #ffffff; border: 1px solid #181615; }
-.lux-btn-solid:hover, .lux-btn-solid:focus-visible { background: #ffffff; color: #181615; }
-.lux-btn-gold { background: #ffffff; color: #181615; border: 1px solid #a68246; }
-.lux-btn-gold svg { width: 20px; height: 20px; color: #a68246; transition: color 0.25s ease; }
-.lux-btn-gold:hover, .lux-btn-gold:focus-visible { background: #a68246; color: #ffffff; }
-.lux-btn-gold:hover svg, .lux-btn-gold:focus-visible svg { color: #ffffff; }
+/* Google Maps: white elevated card with the official multi-colour pin */
+.lux-btn-maps {
+  background: #ffffff; color: #202124; border: 1.5px solid #dadce0; border-radius: 12px;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.06);
+}
+.lux-btn-maps:hover, .lux-btn-maps:focus-visible {
+  background: #ffffff; color: #202124; border-color: #bdc1c6; box-shadow: 0 8px 20px rgba(0, 0, 0, 0.10);
+}
+.gm-pin { width: 30px; height: 30px; flex: 0 0 auto; }
+.lux-btn-maps, .lux-btn-ig { text-transform: none; letter-spacing: 0.2px; font-size: 14px; }
+.lux-label { display: block; font-weight: 600; }
+/* Instagram: signature gradient with white camera icon */
+.lux-btn-ig {
+  background: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%);
+  color: #ffffff; border: none; border-radius: 12px;
+  box-shadow: 0 6px 18px rgba(220, 39, 67, 0.25);
+}
+.lux-btn-ig:hover, .lux-btn-ig:focus-visible { box-shadow: 0 10px 26px rgba(220, 39, 67, 0.35); filter: brightness(1.04); }
+.lux-btn-ig svg { width: 22px; height: 22px; color: #ffffff; flex: 0 0 auto; }
+.ig-text { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; text-align: left; }
+.lux-btn-ig .lux-sub { color: rgba(255, 255, 255, 0.9); }
+.lux-btn-ig-compact { display: inline-flex; width: auto; max-width: none; padding: 10px 18px; margin: 18px auto 0; font-size: 13px; }
+.lux-btn-ig-compact svg { width: 18px; height: 18px; }
 .lux-sub {
   font-size: 10px; font-weight: 500; letter-spacing: 1px; text-transform: none; color: #6b655e;
   transition: color 0.25s ease;
 }
-.lux-btn-gold:hover .lux-sub, .lux-btn-gold:focus-visible .lux-sub { color: #f4efe6; }
 
-/* Footer social row */
-.footer-social {
-  display: inline-flex; align-items: center; gap: 12px; margin-top: 18px;
-  font-size: 11px; font-weight: 600; letter-spacing: 2px; text-transform: uppercase;
-  color: #f4efe6; text-decoration: none; transition: color 0.2s ease;
-}
-.footer-social:hover, .footer-social:focus-visible { color: #c9a66b; }
-.footer-dot { color: #c9a66b; }
+
+
 
 /* Footer */
 footer { background: var(--text); color: #e9e2d6; text-align: center; padding: 40px 20px 36px; }
@@ -232,15 +242,22 @@ footer { background: var(--text); color: #e9e2d6; text-align: center; padding: 4
 }
 .policy-link:hover, .policy-link:focus-visible { color: #ffffff; border-bottom-color: var(--gold-light); }
 .footer-divider { width: 64px; height: 1px; background: #c9a66b; margin: 28px auto 22px; opacity: 0.7; }
-.footer-credit {
-  font-size: 11px; font-weight: 600; letter-spacing: 2.5px; text-transform: uppercase; color: #f4efe6;
+/* Developer signature */
+.dev-sig { display: flex; flex-direction: column; align-items: center; gap: 6px; }
+.dev-sig-label {
+  font-size: 10px; font-weight: 500; letter-spacing: 2.5px; text-transform: uppercase; color: #a79e91;
 }
-.footer-mail {
-  display: inline-block; margin-top: 8px; font-size: 13px; letter-spacing: 0.5px; color: #c9a66b;
-  text-decoration: none; border-bottom: 1px solid rgba(201, 166, 107, 0.35);
-  transition: color 0.2s ease, border-color 0.2s ease;
+.dev-sig-name {
+  font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 600; font-size: 22px;
+  letter-spacing: 0.5px; color: #ffffff;
 }
-.footer-mail:hover, .footer-mail:focus-visible { color: #e3c893; border-bottom-color: #c9a66b; }
+.dev-sig-mail {
+  display: inline-flex; align-items: center; gap: 8px; margin-top: 4px;
+  font-size: 13px; letter-spacing: 0.3px; color: #c9a66b; text-decoration: none;
+  transition: color 0.2s ease;
+}
+.dev-sig-mail svg { width: 15px; height: 15px; flex: 0 0 auto; }
+.dev-sig-mail:hover, .dev-sig-mail:focus-visible { color: #e3c893; }
 
 /* ---------- Policy modal ---------- */
 .policy-modal {
